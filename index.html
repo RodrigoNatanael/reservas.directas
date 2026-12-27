@@ -15,12 +15,13 @@
         extend: {
           colors: {
             midnight: '#0B0F17',
-            surface: '#0F1521',
-            bordergrid: '#1E293B',
-            gold: '#D4AF37',
+            surface: '#FFFFFF',
+            bordergrid: '#E2E8F0',
+            gold: '#B48A1E',
+            goldbright: '#D4AF37',
             ivory: '#FAF8F5',
-            emerald: '#10B981',
-            coral: '#EF4444'
+            emerald: '#059669',
+            coral: '#DC2626'
           },
           fontFamily: {
             display: ['"Playfair Display"', 'serif'],
@@ -33,13 +34,14 @@
   </script>
   <style>
     :root {
-      --bg: #0B0F17;
-      --surface: #0F1521;
-      --grid: #1E293B;
-      --gold: #D4AF37;
-      --ivory: #FAF8F5;
-      --emerald: #10B981;
-      --coral: #EF4444;
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --grid: #E2E8F0;
+      --ink: #0B0F17;
+      --gold: #B48A1E;
+      --gold-bright: #D4AF37;
+      --emerald: #059669;
+      --coral: #DC2626;
     }
 
     * {
@@ -48,7 +50,7 @@
 
     html, body {
       background-color: var(--bg);
-      color: var(--ivory);
+      color: var(--ink);
       overflow-x: clip;
       width: 100%;
       font-family: 'Inter', sans-serif;
@@ -62,8 +64,8 @@
     /* Fondo de grilla ortogonal con máscara radial estilo Stitch Loop */
     .bg-grid-pattern {
       background-image:
-        linear-gradient(to right, rgba(30, 41, 59, 0.45) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 41, 59, 0.45) 1px, transparent 1px);
+        linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
       background-size: 48px 48px;
       mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 35%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 35%, transparent 100%);
@@ -76,19 +78,20 @@
       left: 0;
       height: 2px;
       width: 100%;
-      background: linear-gradient(90deg, var(--gold), #10B981);
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
       transform-origin: left center;
       transform: scaleX(0);
       z-index: 100;
       pointer-events: none;
     }
 
-    /* Spotlight quirúrgico de borde 1px */
+    /* Tarjetas con borde 1px y spotlight dorado sutil */
     .spotlight-card {
       position: relative;
-      background: rgba(15, 21, 33, 0.85);
+      background: #FFFFFF;
       border: 1px solid var(--grid);
-      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 1px 2px rgba(11, 15, 23, 0.03);
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
       overflow: hidden;
     }
 
@@ -100,7 +103,7 @@
       padding: 1px;
       background: radial-gradient(
         260px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(212, 175, 55, 0.55),
+        rgba(180, 138, 30, 0.45),
         transparent 65%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -109,6 +112,10 @@
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
+    }
+
+    .spotlight-card:hover {
+      box-shadow: 0 8px 24px -12px rgba(11, 15, 23, 0.12);
     }
 
     .spotlight-card:hover::before {
@@ -136,7 +143,7 @@
       animation: pulseRing 2.6s ease-out infinite;
     }
     @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.7; }
+      0% { transform: scale(0.95); opacity: 0.65; }
       70% { transform: scale(1.22); opacity: 0; }
       100% { transform: scale(1.22); opacity: 0; }
     }
@@ -158,8 +165,8 @@
     /* Revelación progresiva al scroll */
     .reveal-item {
       opacity: 0;
-      transform: translate3d(0, 26px, 0);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
     .reveal-item.is-visible {
@@ -212,7 +219,7 @@
       appearance: none;
       width: 100%;
       height: 2px;
-      background: #1E293B;
+      background: #CBD5E1;
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
@@ -221,10 +228,10 @@
       width: 16px;
       height: 16px;
       border-radius: 9999px;
-      background: #D4AF37;
+      background: var(--gold);
       cursor: pointer;
-      border: 2px solid #0B0F17;
-      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(180, 138, 30, 0.2);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -241,12 +248,12 @@
     }
   </style>
 </head>
-<body class="bg-midnight text-ivory selection:bg-gold/30 selection:text-ivory">
+<body class="bg-ivory text-midnight selection:bg-goldbright/30 selection:text-midnight">
   <!-- Barra de progreso -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Indicador lateral de sección activa (solo desktop) -->
-  <nav aria-label="Secciones" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 font-accent text-[10px] tracking-[0.2em] text-ivory/40">
+  <nav aria-label="Secciones" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 font-accent text-[10px] tracking-[0.2em] text-midnight/40">
     <a href="#sistema" data-section="sistema" class="side-nav-dot active hover:text-gold transition-colors">01</a>
     <a href="#pilares" data-section="pilares" class="side-nav-dot hover:text-gold transition-colors">02</a>
     <a href="#resultados" data-section="resultados" class="side-nav-dot hover:text-gold transition-colors">03</a>
@@ -255,24 +262,24 @@
   </nav>
 
   <!-- Header fijo mobile-safe -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-midnight/85 backdrop-blur-md border-b border-bordergrid">
+  <header class="fixed top-0 inset-x-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-bordergrid">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 min-w-0">
       <a href="#sistema" class="dachshund-wrap group flex items-center gap-2.5 min-w-0 relative shrink" aria-label="@reservas.directas inicio">
-        <div class="relative w-9 h-9 rounded-full border border-bordergrid bg-surface flex items-center justify-center shrink-0 group-hover:border-gold/60 transition-colors">
+        <div class="relative w-9 h-9 rounded-full border border-bordergrid bg-surface flex items-center justify-center shrink-0 group-hover:border-gold transition-colors">
           <span class="dachshund-pulse absolute inset-0 rounded-full border border-gold/40 pointer-events-none"></span>
-          <svg class="dachshund-svg w-6 h-6 text-ivory" viewBox="0 0 100 60" fill="currentColor" aria-hidden="true">
+          <svg class="dachshund-svg w-6 h-6 text-midnight" viewBox="0 0 100 60" fill="currentColor" aria-hidden="true">
             <path class="dachshund-tail" d="M8 29 C14 31, 20 33, 25 34 L25 38 C18 37, 11 35, 6 31 Z" />
             <path d="M24 33 L68 33 C72 33, 74 28, 76 23 C78 18, 82 17, 86 19 C90 21, 95 23, 96 25 C96 27, 92 29, 86 30 C84 35, 81 39, 77 41 L77 50 C77 51, 79 52, 80 53 L71 53 C71 49, 71 46, 70 43 C58 43, 44 43, 33 43 L31 50 C31 51, 33 52, 34 53 L25 53 C25 49, 25 45, 24 41 C22 39, 22 36, 24 33 Z" />
           </svg>
         </div>
-        <span class="font-accent font-bold text-xs sm:text-sm tracking-tight text-ivory truncate">@reservas.directas</span>
+        <span class="font-accent font-bold text-xs sm:text-sm tracking-tight text-midnight truncate">@reservas.directas</span>
         <span class="hidden lg:inline-flex items-center gap-1.5 ml-1 px-2 py-0.5 rounded-full border border-emerald/30 bg-emerald/10 text-emerald text-[10px] font-accent font-semibold tracking-wider uppercase whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
           Telemetría activa
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 font-accent text-[11px] font-semibold uppercase tracking-[0.14em] text-ivory/70">
+      <nav class="hidden md:flex items-center gap-6 font-accent text-[11px] font-semibold uppercase tracking-[0.14em] text-midnight/65">
         <a href="#sistema" class="hover:text-gold transition-colors">El Sistema</a>
         <a href="#pilares" class="hover:text-gold transition-colors">Pilares</a>
         <a href="#resultados" class="hover:text-gold transition-colors">Resultados</a>
@@ -280,7 +287,7 @@
         <a href="#planes" class="hover:text-gold transition-colors">Planes</a>
       </nav>
 
-      <a href="#contacto" class="magnetic-btn shrink-0 inline-flex items-center justify-center rounded-full border border-gold/70 bg-gold/10 hover:bg-gold hover:text-midnight text-gold font-accent font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2 whitespace-nowrap transition-colors">
+      <a href="#contacto" class="magnetic-btn shrink-0 inline-flex items-center justify-center rounded-full border border-midnight bg-midnight hover:bg-gold hover:border-gold text-ivory font-accent font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2 whitespace-nowrap transition-colors">
         <span class="sm:hidden">Charlar</span>
         <span class="hidden sm:inline">Agendar una primera charla</span>
       </a>
@@ -294,38 +301,38 @@
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
         <div class="max-w-3xl mx-auto text-center">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-bordergrid bg-surface/90 font-accent text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/80 mb-7 reveal-item is-visible">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-bordergrid bg-surface font-accent text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-midnight/75 mb-7 reveal-item is-visible">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
             Sistema de Adquisición Directa · Hoteles &amp; Pxsol
           </div>
 
-          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[64px] leading-[1.08] tracking-tight text-ivory mb-6 reveal-item is-visible">
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[64px] leading-[1.08] tracking-tight text-midnight mb-6 reveal-item is-visible">
             Tu hotel factura directo.<br />
             <span class="italic text-gold">Sin depender de comisiones.</span>
           </h1>
 
-          <p class="text-ivory/70 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto mb-9 reveal-item is-visible">
+          <p class="text-midnight/70 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto mb-9 reveal-item is-visible">
             Escalamos las reservas directas en la web de tu hotel mediante telemetría en vivo, pauta quirúrgica y optimización real del motor Pxsol. Sin fórmulas genéricas: nos adaptamos a lo que tu propiedad necesita hoy.
           </p>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 reveal-item is-visible">
-            <a href="#contacto" class="magnetic-btn inline-flex items-center justify-center rounded-full bg-gold text-midnight font-accent font-bold text-xs uppercase tracking-[0.14em] px-7 py-3.5 hover:bg-gold/90 transition-colors">
+            <a href="#contacto" class="magnetic-btn inline-flex items-center justify-center rounded-full bg-midnight text-ivory font-accent font-bold text-xs uppercase tracking-[0.14em] px-7 py-3.5 hover:bg-gold transition-colors">
               Agendar una primera charla
             </a>
-            <a href="#resultados" class="inline-flex items-center justify-center rounded-full border border-bordergrid bg-surface/80 hover:border-gold/60 text-ivory font-accent font-semibold text-xs uppercase tracking-[0.14em] px-7 py-3.5 transition-colors">
+            <a href="#resultados" class="inline-flex items-center justify-center rounded-full border border-bordergrid bg-surface hover:border-gold text-midnight font-accent font-semibold text-xs uppercase tracking-[0.14em] px-7 py-3.5 transition-colors">
               Ver resultados reales
             </a>
           </div>
         </div>
 
         <!-- Diagrama orbital + nodos -->
-        <div class="mt-14 sm:mt-16 border border-bordergrid bg-surface/70 rounded-xl p-4 sm:p-6 lg:p-8 spotlight-card reveal-item">
+        <div class="mt-14 sm:mt-16 border border-bordergrid bg-surface rounded-xl p-4 sm:p-6 lg:p-8 spotlight-card reveal-item">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-bordergrid font-accent text-[10px] sm:text-[11px] tracking-[0.16em] uppercase">
-            <div class="flex items-center gap-2 text-ivory/80">
+            <div class="flex items-center gap-2 text-midnight/80">
               <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
               <span>Telemetría de reservas · Estado: <strong class="text-emerald">Activo</strong></span>
             </div>
-            <span class="text-ivory/45">Pxsol • Google Ads • GA4 • Meta CAPI</span>
+            <span class="text-midnight/45">Pxsol • Google Ads • GA4 • Meta CAPI</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -333,102 +340,102 @@
             <div class="lg:col-span-4 flex flex-col items-center justify-center">
               <div id="orbital-container" class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
                 <svg viewBox="0 0 400 400" class="w-full h-full overflow-visible" aria-hidden="true">
-                  <circle cx="200" cy="200" r="150" fill="none" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6" class="orbit-ring" />
-                  <circle cx="200" cy="200" r="108" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1" class="orbit-ring-reverse" />
+                  <circle cx="200" cy="200" r="150" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 6" class="orbit-ring" />
+                  <circle cx="200" cy="200" r="108" fill="none" stroke="rgba(180,138,30,0.4)" stroke-width="1" class="orbit-ring-reverse" />
                   <g class="orbit-ring">
-                    <circle cx="200" cy="50" r="4.5" fill="#D4AF37" />
-                    <circle cx="350" cy="200" r="3.5" fill="#10B981" />
-                    <circle cx="200" cy="350" r="3.5" fill="#FAF8F5" />
+                    <circle cx="200" cy="50" r="4.5" fill="#B48A1E" />
+                    <circle cx="350" cy="200" r="3.5" fill="#059669" />
+                    <circle cx="200" cy="350" r="3.5" fill="#0B0F17" />
                   </g>
                 </svg>
 
-                <button id="center-logo-btn" type="button" class="dachshund-wrap absolute inset-0 m-auto w-28 h-28 rounded-full border border-gold/50 bg-midnight flex flex-col items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.12)] hover:border-gold transition-colors cursor-pointer" title="@reservas.directas — Telemetría activa">
+                <button id="center-logo-btn" type="button" class="dachshund-wrap absolute inset-0 m-auto w-28 h-28 rounded-full border border-gold/50 bg-ivory flex flex-col items-center justify-center shadow-[0_10px_30px_rgba(11,15,23,0.08)] hover:border-gold transition-colors cursor-pointer" title="@reservas.directas — Telemetría activa">
                   <span class="dachshund-pulse absolute inset-0 rounded-full border border-gold/30 pointer-events-none"></span>
-                  <svg class="dachshund-svg w-14 h-9 text-ivory" viewBox="0 0 100 60" fill="currentColor" aria-hidden="true">
+                  <svg class="dachshund-svg w-14 h-9 text-midnight" viewBox="0 0 100 60" fill="currentColor" aria-hidden="true">
                     <path class="dachshund-tail" d="M8 29 C14 31, 20 33, 25 34 L25 38 C18 37, 11 35, 6 31 Z" />
                     <path d="M24 33 L68 33 C72 33, 74 28, 76 23 C78 18, 82 17, 86 19 C90 21, 95 23, 96 25 C96 27, 92 29, 86 30 C84 35, 81 39, 77 41 L77 50 C77 51, 79 52, 80 53 L71 53 C71 49, 71 46, 70 43 C58 43, 44 43, 33 43 L31 50 C31 51, 33 52, 34 53 L25 53 C25 49, 25 45, 24 41 C22 39, 22 36, 24 33 Z" />
                   </svg>
                   <span id="logo-tooltip" class="mt-1 font-accent text-[9px] font-bold tracking-[0.16em] text-gold uppercase">ACTIVO</span>
                 </button>
               </div>
-              <p class="mt-2 font-accent text-[10px] tracking-[0.14em] uppercase text-ivory/45 text-center">@reservas.directas — Telemetría activa</p>
+              <p class="mt-2 font-accent text-[10px] tracking-[0.14em] uppercase text-midnight/45 text-center">@reservas.directas — Telemetría activa</p>
             </div>
 
             <!-- 4 Nodos -->
             <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="spotlight-card rounded-lg p-5">
+              <div class="spotlight-card rounded-lg p-5 bg-ivory/60">
                 <div class="flex items-center justify-between font-accent text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
                   <span class="text-gold">01 / MEDIR</span>
                   <span class="text-emerald">GA4 + GTM</span>
                 </div>
-                <h3 class="font-display text-lg font-semibold text-ivory mb-1.5">Telemetría del Motor</h3>
-                <p class="text-ivory/65 text-xs sm:text-sm leading-relaxed">Cada reserva confirmada, monto real y código de fecha fluye limpio hacia GA4 y Ads.</p>
+                <h3 class="font-display text-lg font-semibold text-midnight mb-1.5">Telemetría del Motor</h3>
+                <p class="text-midnight/65 text-xs sm:text-sm leading-relaxed">Cada reserva confirmada, monto real y código de fecha fluye limpio hacia GA4 y Ads.</p>
               </div>
 
-              <div class="spotlight-card rounded-lg p-5">
+              <div class="spotlight-card rounded-lg p-5 bg-ivory/60">
                 <div class="flex items-center justify-between font-accent text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
                   <span class="text-gold">02 / ATRAER</span>
                   <span class="text-emerald">Ads Quirúrgico</span>
                 </div>
-                <h3 class="font-display text-lg font-semibold text-ivory mb-1.5">Intención de Reserva</h3>
-                <p class="text-ivory/65 text-xs sm:text-sm leading-relaxed">Capturamos búsquedas de alta intención antes de que el huésped pague comisiones en OTAs.</p>
+                <h3 class="font-display text-lg font-semibold text-midnight mb-1.5">Intención de Reserva</h3>
+                <p class="text-midnight/65 text-xs sm:text-sm leading-relaxed">Capturamos búsquedas de alta intención antes de que el huésped pague comisiones en OTAs.</p>
               </div>
 
-              <div class="spotlight-card rounded-lg p-5 border-gold/40">
+              <div class="spotlight-card rounded-lg p-5 border-gold/50 bg-gold/[0.04]">
                 <div class="flex items-center justify-between font-accent text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
                   <span class="text-gold">03 / OPTIMIZAR</span>
                   <span class="text-emerald">Pxsol UX</span>
                 </div>
-                <h3 class="font-display text-lg font-semibold text-ivory mb-1.5">Cierre sin Fricción</h3>
-                <p class="text-ivory/65 text-xs sm:text-sm leading-relaxed">Reducimos abandono en el motor Pxsol con disparadores de confianza y tarifas claras.</p>
+                <h3 class="font-display text-lg font-semibold text-midnight mb-1.5">Cierre sin Fricción</h3>
+                <p class="text-midnight/65 text-xs sm:text-sm leading-relaxed">Reducimos abandono en el motor Pxsol con disparadores de confianza y tarifas claras.</p>
               </div>
 
-              <div class="spotlight-card rounded-lg p-5">
+              <div class="spotlight-card rounded-lg p-5 bg-ivory/60">
                 <div class="flex items-center justify-between font-accent text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
                   <span class="text-gold">04 / ESCALAR</span>
                   <span class="text-emerald">ROAS Real</span>
                 </div>
-                <h3 class="font-display text-lg font-semibold text-ivory mb-1.5">Re-inversión Inteligente</h3>
-                <p class="text-ivory/65 text-xs sm:text-sm leading-relaxed">El algoritmo aprende quién compra directo y escala el presupuesto donde deja más margen.</p>
+                <h3 class="font-display text-lg font-semibold text-midnight mb-1.5">Re-inversión Inteligente</h3>
+                <p class="text-midnight/65 text-xs sm:text-sm leading-relaxed">El algoritmo aprende quién compra directo y escala el presupuesto donde deja más margen.</p>
               </div>
             </div>
           </div>
 
           <!-- Consola en vivo -->
-          <div class="mt-6 rounded-lg border border-bordergrid bg-midnight/90 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] sm:text-xs">
-            <div class="flex items-center gap-2 text-emerald min-w-0">
-              <span class="shrink-0 text-gold">&gt;_</span>
+          <div class="mt-6 rounded-lg border border-midnight/10 bg-ivory px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] sm:text-xs">
+            <div class="flex items-center gap-2 text-[#10B981] min-w-0">
+              <span class="shrink-0 text-[#D4AF37]">&gt;_</span>
               <span id="telemetry-log" class="truncate">purchase_event: hotel_fuente_mayor | value: $271.061 ARS | source: google_ads_direct</span>
             </div>
-            <span class="text-ivory/40 shrink-0">sync_interval: 3.2s</span>
+            <span class="text-ivory/50 shrink-0">sync_interval: 3.2s</span>
           </div>
         </div>
       </div>
 
       <!-- Marquee continuo -->
-      <div class="border-t border-bordergrid bg-surface/60 py-3.5 overflow-hidden">
-        <div class="marquee-track font-accent text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory/75">
+      <div class="border-t border-bordergrid bg-surface py-3.5 overflow-hidden">
+        <div class="marquee-track font-accent text-[11px] font-semibold uppercase tracking-[0.16em] text-midnight/75">
           <div class="flex items-center gap-8 pr-8">
             <span><strong class="text-gold">16.14x</strong> ROAS Directo · Hotel Fuente Mayor</span>
-            <span class="text-gold/50">♦</span>
-            <span><strong class="text-ivory">$8.945.034 ARS</strong> Facturación Directa</span>
-            <span class="text-gold/50">♦</span>
+            <span class="text-gold/60">♦</span>
+            <span><strong class="text-midnight">$8.945.034 ARS</strong> Facturación Directa</span>
+            <span class="text-gold/60">♦</span>
             <span><strong class="text-emerald">10.53x</strong> ROAS · Tótem Hotel &amp; Spa</span>
-            <span class="text-gold/50">♦</span>
-            <span><strong class="text-ivory">+$21.138.948 ARS</strong> Ventas Asistidas</span>
-            <span class="text-gold/50">♦</span>
+            <span class="text-gold/60">♦</span>
+            <span><strong class="text-midnight">+$21.138.948 ARS</strong> Ventas Asistidas</span>
+            <span class="text-gold/60">♦</span>
             <span>Integración Nativa <strong class="text-gold">Pxsol</strong></span>
             <span class="text-gold/50">♦</span>
           </div>
           <div class="flex items-center gap-8 pr-8" aria-hidden="true">
             <span><strong class="text-gold">16.14x</strong> ROAS Directo · Hotel Fuente Mayor</span>
-            <span class="text-gold/50">♦</span>
-            <span><strong class="text-ivory">$8.945.034 ARS</strong> Facturación Directa</span>
-            <span class="text-gold/50">♦</span>
+            <span class="text-gold/60">♦</span>
+            <span><strong class="text-midnight">$8.945.034 ARS</strong> Facturación Directa</span>
+            <span class="text-gold/60">♦</span>
             <span><strong class="text-emerald">10.53x</strong> ROAS · Tótem Hotel &amp; Spa</span>
-            <span class="text-gold/50">♦</span>
-            <span><strong class="text-ivory">+$21.138.948 ARS</strong> Ventas Asistidas</span>
-            <span class="text-gold/50">♦</span>
+            <span class="text-gold/60">♦</span>
+            <span><strong class="text-midnight">+$21.138.948 ARS</strong> Ventas Asistidas</span>
+            <span class="text-gold/60">♦</span>
             <span>Integración Nativa <strong class="text-gold">Pxsol</strong></span>
             <span class="text-gold/50">♦</span>
           </div>
@@ -441,7 +448,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10 sm:mb-14 reveal-item">
           <p class="font-accent text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-3">Metodología de Escala</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight text-ivory">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight text-midnight">
             Cuatro pilares que convierten tráfico en <span class="italic text-gold">huéspedes directos</span>
           </h2>
         </div>
@@ -450,36 +457,36 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-5 flex flex-col gap-3" id="pillars-tabs">
-            <button type="button" data-pillar="0" class="pillar-tab text-left spotlight-card rounded-lg p-4 sm:p-5 border-gold bg-gold/5 transition-all">
+            <button type="button" data-pillar="0" class="pillar-tab text-left spotlight-card rounded-lg p-4 sm:p-5 border-gold bg-gold/[0.06] transition-all">
               <div class="flex items-center justify-between font-accent text-[10px] font-bold tracking-[0.16em] uppercase mb-1.5">
                 <span class="text-gold">PILAR 01</span>
-                <span class="text-ivory/50">Base Técnica</span>
+                <span class="text-midnight/50">Base Técnica</span>
               </div>
-              <h3 class="font-display text-lg sm:text-xl font-semibold text-ivory">Telemetría Server-Side &amp; Pxsol</h3>
+              <h3 class="font-display text-lg sm:text-xl font-semibold text-midnight">Telemetría Server-Side &amp; Pxsol</h3>
             </button>
 
             <button type="button" data-pillar="1" class="pillar-tab text-left spotlight-card rounded-lg p-4 sm:p-5 transition-all">
               <div class="flex items-center justify-between font-accent text-[10px] font-bold tracking-[0.16em] uppercase mb-1.5">
                 <span class="text-gold">PILAR 02</span>
-                <span class="text-ivory/50">Adquisición</span>
+                <span class="text-midnight/50">Adquisición</span>
               </div>
-              <h3 class="font-display text-lg sm:text-xl font-semibold text-ivory">Pauta Quirúrgica de Alta Intención</h3>
+              <h3 class="font-display text-lg sm:text-xl font-semibold text-midnight">Pauta Quirúrgica de Alta Intención</h3>
             </button>
 
             <button type="button" data-pillar="2" class="pillar-tab text-left spotlight-card rounded-lg p-4 sm:p-5 transition-all">
               <div class="flex items-center justify-between font-accent text-[10px] font-bold tracking-[0.16em] uppercase mb-1.5">
                 <span class="text-gold">PILAR 03</span>
-                <span class="text-ivory/50">Conversión</span>
+                <span class="text-midnight/50">Conversión</span>
               </div>
-              <h3 class="font-display text-lg sm:text-xl font-semibold text-ivory">CRO del Motor de Reservas</h3>
+              <h3 class="font-display text-lg sm:text-xl font-semibold text-midnight">CRO del Motor de Reservas</h3>
             </button>
 
             <button type="button" data-pillar="3" class="pillar-tab text-left spotlight-card rounded-lg p-4 sm:p-5 transition-all">
               <div class="flex items-center justify-between font-accent text-[10px] font-bold tracking-[0.16em] uppercase mb-1.5">
                 <span class="text-gold">PILAR 04</span>
-                <span class="text-ivory/50">Rentabilidad</span>
+                <span class="text-midnight/50">Rentabilidad</span>
               </div>
-              <h3 class="font-display text-lg sm:text-xl font-semibold text-ivory">Escala &amp; Control de Comisiones</h3>
+              <h3 class="font-display text-lg sm:text-xl font-semibold text-midnight">Escala &amp; Control de Comisiones</h3>
             </button>
           </div>
 
@@ -489,11 +496,11 @@
                 <span id="pillar-code" class="text-gold font-semibold">01 / BASE TÉCNICA</span>
                 <span class="text-emerald">auto_loop: ON</span>
               </div>
-              <h3 id="pillar-title" class="font-display font-bold text-2xl sm:text-3xl text-ivory mb-4">Telemetría Server-Side &amp; Pxsol</h3>
-              <p id="pillar-desc" class="text-ivory/70 text-sm sm:text-base leading-relaxed mb-6">
+              <h3 id="pillar-title" class="font-display font-bold text-2xl sm:text-3xl text-midnight mb-4">Telemetría Server-Side &amp; Pxsol</h3>
+              <p id="pillar-desc" class="text-midnight/70 text-sm sm:text-base leading-relaxed mb-6">
                 Auditamos e implementamos medición exacta de reservas en Pxsol para que Google Ads y Meta reciban el valor real en ARS/USD de cada check-in confirmado, evitando pujar a ciegas por clics vacíos.
               </p>
-              <ul id="pillar-bullets" class="space-y-2.5 text-sm text-ivory/85">
+              <ul id="pillar-bullets" class="space-y-2.5 text-sm text-midnight/85">
                 <li class="flex items-start gap-2.5"><span class="text-emerald mt-0.5">✓</span><span>Tracking de eventos de búsqueda, selección de tarifa y compra final.</span></li>
                 <li class="flex items-start gap-2.5"><span class="text-emerald mt-0.5">✓</span><span>Eliminación de duplicados y pérdidas de atribución entre subdominios.</span></li>
                 <li class="flex items-start gap-2.5"><span class="text-emerald mt-0.5">✓</span><span>Tablero ejecutivo claro para dirección comercial.</span></li>
@@ -502,7 +509,7 @@
 
             <div class="mt-8 pt-5 border-t border-bordergrid flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <span id="pillar-impact" class="font-accent text-xs font-semibold text-gold">Impacto típico: +40% precisión de atribución</span>
-              <a href="#contacto" class="font-accent text-xs font-bold uppercase tracking-[0.14em] text-ivory hover:text-gold transition-colors">Charlar sobre esto →</a>
+              <a href="#contacto" class="font-accent text-xs font-bold uppercase tracking-[0.14em] text-midnight hover:text-gold transition-colors">Charlar sobre esto →</a>
             </div>
           </div>
         </div>
@@ -514,7 +521,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10 sm:mb-14 reveal-item">
           <p class="font-accent text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-3">Evidencia Verificable</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ivory">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-midnight">
             Números reales en <span class="italic text-gold">hoteles reales</span>
           </h2>
         </div>
@@ -525,36 +532,36 @@
             <div class="flex items-start justify-between gap-3 mb-6">
               <div>
                 <p class="font-accent text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">Caso de Estudio 01</p>
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ivory">Hotel Fuente Mayor</h3>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-midnight">Hotel Fuente Mayor</h3>
               </div>
               <span class="px-3 py-1 rounded-full border border-emerald/30 bg-emerald/10 text-emerald font-accent text-[10px] font-bold uppercase tracking-wider shrink-0">Motor Pxsol</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              <div class="rounded-lg border border-bordergrid bg-midnight/70 p-4">
-                <p class="font-accent text-[10px] uppercase tracking-[0.14em] text-ivory/50 mb-1">Facturación Directa</p>
+              <div class="rounded-lg border border-bordergrid bg-ivory p-4">
+                <p class="font-accent text-[10px] uppercase tracking-[0.14em] text-midnight/50 mb-1">Facturación Directa</p>
                 <p class="font-display font-bold text-2xl sm:text-3xl text-gold">$8.945.034</p>
-                <p class="text-[11px] text-ivory/50 mt-0.5">ARS</p>
+                <p class="text-[11px] text-midnight/50 mt-0.5">ARS</p>
               </div>
-              <div class="rounded-lg border border-bordergrid bg-midnight/70 p-4">
-                <p class="font-accent text-[10px] uppercase tracking-[0.14em] text-ivory/50 mb-1">ROAS Directo</p>
+              <div class="rounded-lg border border-bordergrid bg-ivory p-4">
+                <p class="font-accent text-[10px] uppercase tracking-[0.14em] text-midnight/50 mb-1">ROAS Directo</p>
                 <p class="font-display font-bold text-2xl sm:text-3xl text-emerald">16.14x</p>
-                <p class="text-[11px] text-ivory/50 mt-0.5">Total: 8.61x</p>
+                <p class="text-[11px] text-midnight/50 mt-0.5">Total: 8.61x</p>
               </div>
             </div>
 
             <div class="grid grid-cols-3 gap-3 pt-5 border-t border-bordergrid text-center">
               <div>
-                <p class="font-display font-bold text-lg sm:text-xl text-ivory">33</p>
-                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-ivory/50">Reservas</p>
+                <p class="font-display font-bold text-lg sm:text-xl text-midnight">33</p>
+                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-midnight/50">Reservas</p>
               </div>
               <div>
-                <p class="font-display font-bold text-lg sm:text-xl text-ivory">$271.061</p>
-                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-ivory/50">Ticket Prom.</p>
+                <p class="font-display font-bold text-lg sm:text-xl text-midnight">$271.061</p>
+                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-midnight/50">Ticket Prom.</p>
               </div>
               <div>
-                <p class="font-display font-bold text-lg sm:text-xl text-ivory">$554.114</p>
-                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-ivory/50">Inversión</p>
+                <p class="font-display font-bold text-lg sm:text-xl text-midnight">$554.114</p>
+                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-midnight/50">Inversión</p>
               </div>
             </div>
           </article>
@@ -564,32 +571,32 @@
             <div class="flex items-start justify-between gap-3 mb-6">
               <div>
                 <p class="font-accent text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">Caso de Estudio 02</p>
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ivory">Tótem Hotel &amp; Spa</h3>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-midnight">Tótem Hotel &amp; Spa</h3>
               </div>
               <span class="px-3 py-1 rounded-full border border-emerald/30 bg-emerald/10 text-emerald font-accent text-[10px] font-bold uppercase tracking-wider shrink-0">Motor Pxsol</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              <div class="rounded-lg border border-bordergrid bg-midnight/70 p-4">
-                <p class="font-accent text-[10px] uppercase tracking-[0.14em] text-ivory/50 mb-1">Ventas Directas</p>
+              <div class="rounded-lg border border-bordergrid bg-ivory p-4">
+                <p class="font-accent text-[10px] uppercase tracking-[0.14em] text-midnight/50 mb-1">Ventas Directas</p>
                 <p class="font-display font-bold text-2xl sm:text-3xl text-gold">$1.932.173</p>
-                <p class="text-[11px] text-ivory/50 mt-0.5">ARS</p>
+                <p class="text-[11px] text-midnight/50 mt-0.5">ARS</p>
               </div>
-              <div class="rounded-lg border border-bordergrid bg-midnight/70 p-4">
-                <p class="font-accent text-[10px] uppercase tracking-[0.14em] text-ivory/50 mb-1">ROAS</p>
+              <div class="rounded-lg border border-bordergrid bg-ivory p-4">
+                <p class="font-accent text-[10px] uppercase tracking-[0.14em] text-midnight/50 mb-1">ROAS</p>
                 <p class="font-display font-bold text-2xl sm:text-3xl text-emerald">10.53x</p>
-                <p class="text-[11px] text-ivory/50 mt-0.5">14 reservas</p>
+                <p class="text-[11px] text-midnight/50 mt-0.5">14 reservas</p>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3 pt-5 border-t border-bordergrid text-center">
               <div>
-                <p class="font-display font-bold text-lg sm:text-xl text-ivory">+4.711</p>
-                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-ivory/50">Interacciones</p>
+                <p class="font-display font-bold text-lg sm:text-xl text-midnight">+4.711</p>
+                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-midnight/50">Interacciones</p>
               </div>
               <div>
                 <p class="font-display font-bold text-lg sm:text-xl text-emerald">+$21.138.948</p>
-                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-ivory/50">ARS Asistidas</p>
+                <p class="font-accent text-[9px] sm:text-[10px] uppercase tracking-wider text-midnight/50">ARS Asistidas</p>
               </div>
             </div>
           </article>
@@ -602,7 +609,7 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal-item">
           <p class="font-accent text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-3">Calculadora de Margen</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ivory">¿Cuánto te cuesta hoy depender de comisiones?</h2>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-midnight">¿Cuánto te cuesta hoy depender de comisiones?</h2>
         </div>
 
         <div class="spotlight-card rounded-xl p-6 sm:p-8 lg:p-10 reveal-item">
@@ -610,7 +617,7 @@
             <div class="lg:col-span-7 space-y-6">
               <div>
                 <div class="flex justify-between text-xs sm:text-sm mb-2.5">
-                  <label for="ota-revenue" class="text-ivory/80">Facturación mensual vía OTAs (ARS)</label>
+                  <label for="ota-revenue" class="text-midnight/80">Facturación mensual vía OTAs (ARS)</label>
                   <span id="ota-revenue-val" class="font-accent font-bold text-gold">$15.000.000</span>
                 </div>
                 <input id="ota-revenue" type="range" min="3000000" max="80000000" step="500000" value="15000000" />
@@ -618,7 +625,7 @@
 
               <div>
                 <div class="flex justify-between text-xs sm:text-sm mb-2.5">
-                  <label for="ota-commission" class="text-ivory/80">Comisión promedio OTA</label>
+                  <label for="ota-commission" class="text-midnight/80">Comisión promedio OTA</label>
                   <span id="ota-commission-val" class="font-accent font-bold text-coral">18%</span>
                 </div>
                 <input id="ota-commission" type="range" min="15" max="25" step="1" value="18" />
@@ -626,7 +633,7 @@
 
               <div>
                 <div class="flex justify-between text-xs sm:text-sm mb-2.5">
-                  <label for="ota-shift" class="text-ivory/80">% que trasladás a venta directa</label>
+                  <label for="ota-shift" class="text-midnight/80">% que trasladás a venta directa</label>
                   <span id="ota-shift-val" class="font-accent font-bold text-emerald">35%</span>
                 </div>
                 <input id="ota-shift" type="range" min="15" max="70" step="5" value="35" />
@@ -634,14 +641,14 @@
             </div>
 
             <div class="lg:col-span-5 grid grid-cols-1 gap-4">
-              <div class="rounded-lg border border-coral/30 bg-coral/5 p-5">
+              <div class="rounded-lg border border-coral/25 bg-coral/[0.04] p-5">
                 <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-coral mb-1">Fuga actual en comisiones / mes</p>
                 <p id="monthly-leak" class="font-display font-bold text-3xl text-coral">$2.700.000</p>
               </div>
-              <div class="rounded-lg border border-emerald/30 bg-emerald/5 p-5">
+              <div class="rounded-lg border border-emerald/25 bg-emerald/[0.05] p-5">
                 <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-emerald mb-1">Ahorro estimado al año</p>
                 <p id="yearly-savings" class="font-display font-bold text-3xl text-emerald">$11.340.000</p>
-                <p id="savings-note" class="text-[11px] text-ivory/60 mt-1">Recuperando solo el 35% a canal directo</p>
+                <p id="savings-note" class="text-[11px] text-midnight/60 mt-1">Recuperando solo el 35% a canal directo</p>
               </div>
             </div>
           </div>
@@ -655,23 +662,23 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14 reveal-item">
           <div>
             <p class="font-accent text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-3">Inversión Transparente</p>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ivory">Nos adaptamos a la etapa de tu hotel</h2>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-midnight">Nos adaptamos a la etapa de tu hotel</h2>
           </div>
 
           <div class="inline-flex rounded-full border border-bordergrid bg-surface p-1 self-start sm:self-auto">
-            <button type="button" data-currency="ARS" class="currency-btn px-4 py-1.5 rounded-full font-accent text-[11px] font-bold uppercase tracking-wider bg-gold text-midnight transition-colors">ARS</button>
-            <button type="button" data-currency="USD" class="currency-btn px-4 py-1.5 rounded-full font-accent text-[11px] font-bold uppercase tracking-wider text-ivory/70 hover:text-ivory transition-colors">USD</button>
+            <button type="button" data-currency="ARS" class="currency-btn px-4 py-1.5 rounded-full font-accent text-[11px] font-bold uppercase tracking-wider bg-midnight text-ivory transition-colors">ARS</button>
+            <button type="button" data-currency="USD" class="currency-btn px-4 py-1.5 rounded-full font-accent text-[11px] font-bold uppercase tracking-wider text-midnight/65 hover:text-midnight transition-colors">USD</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between reveal-item">
             <div>
-              <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-ivory/50 mb-2">Inicial</p>
-              <h3 class="font-display font-bold text-2xl text-ivory mb-4">Setup</h3>
+              <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-midnight/50 mb-2">Inicial</p>
+              <h3 class="font-display font-bold text-2xl text-midnight mb-4">Setup</h3>
               <p class="plan-price font-display font-bold text-3xl text-gold mb-1" data-ars="$250k" data-usd="USD $250">$250k</p>
-              <p class="text-xs text-ivory/50 mb-6">pago único / implementación</p>
-              <ul class="space-y-2.5 text-sm text-ivory/80">
+              <p class="text-xs text-midnight/50 mb-6">pago único / implementación</p>
+              <ul class="space-y-2.5 text-sm text-midnight/80">
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Auditoría técnica del motor Pxsol</span></li>
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Medición GA4 + GTM base</span></li>
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Configuración de eventos de reserva</span></li>
@@ -680,30 +687,30 @@
             <a href="#contacto" class="mt-8 w-full inline-flex items-center justify-center rounded-full border border-bordergrid hover:border-gold py-2.5 font-accent text-[11px] font-bold uppercase tracking-wider transition-colors">Charlar sobre Setup</a>
           </div>
 
-          <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between border-gold/70 bg-gold/[0.04] reveal-item">
+          <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between border-gold bg-gold/[0.04] reveal-item">
             <div>
               <div class="flex items-center justify-between mb-2">
                 <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-gold">Más Elegido</p>
               </div>
-              <h3 class="font-display font-bold text-2xl text-ivory mb-4">Single</h3>
+              <h3 class="font-display font-bold text-2xl text-midnight mb-4">Single</h3>
               <p class="plan-price font-display font-bold text-3xl text-gold mb-1" data-ars="$485k" data-usd="USD $450">$485k</p>
-              <p class="text-xs text-ivory/50 mb-6">por mes / 1 propiedad</p>
-              <ul class="space-y-2.5 text-sm text-ivory/80">
+              <p class="text-xs text-midnight/50 mb-6">por mes / 1 propiedad</p>
+              <ul class="space-y-2.5 text-sm text-midnight/80">
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Gestión integral de Google Ads</span></li>
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Telemetría server-side activa</span></li>
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Optimización continua en Pxsol</span></li>
               </ul>
             </div>
-            <a href="#contacto" class="mt-8 w-full inline-flex items-center justify-center rounded-full bg-gold text-midnight hover:bg-gold/90 py-2.5 font-accent text-[11px] font-bold uppercase tracking-wider transition-colors">Agendar una primera charla</a>
+            <a href="#contacto" class="mt-8 w-full inline-flex items-center justify-center rounded-full bg-midnight text-ivory hover:bg-gold py-2.5 font-accent text-[11px] font-bold uppercase tracking-wider transition-colors">Agendar una primera charla</a>
           </div>
 
           <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between reveal-item">
             <div>
-              <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-ivory/50 mb-2">Multi-Hotel</p>
-              <h3 class="font-display font-bold text-2xl text-ivory mb-4">Grupo</h3>
+              <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-midnight/50 mb-2">Multi-Hotel</p>
+              <h3 class="font-display font-bold text-2xl text-midnight mb-4">Grupo</h3>
               <p class="plan-price font-display font-bold text-3xl text-gold mb-1" data-ars="$870k" data-usd="USD $800">$870k</p>
-              <p class="text-xs text-ivory/50 mb-6">por mes / 2 propiedades o Hotel + Spa</p>
-              <ul class="space-y-2.5 text-sm text-ivory/80">
+              <p class="text-xs text-midnight/50 mb-6">por mes / 2 propiedades o Hotel + Spa</p>
+              <ul class="space-y-2.5 text-sm text-midnight/80">
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Estrategia cruzada Google &amp; Meta</span></li>
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Tablero unificado de ROAS</span></li>
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Reuniones estratégicas quincenales</span></li>
@@ -714,11 +721,11 @@
 
           <div class="spotlight-card rounded-xl p-6 flex flex-col justify-between reveal-item">
             <div>
-              <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-ivory/50 mb-2">Cadenas</p>
-              <h3 class="font-display font-bold text-2xl text-ivory mb-4">Full Escala</h3>
+              <p class="font-accent text-[10px] font-bold uppercase tracking-[0.16em] text-midnight/50 mb-2">Cadenas</p>
+              <h3 class="font-display font-bold text-2xl text-midnight mb-4">Full Escala</h3>
               <p class="plan-price font-display font-bold text-3xl text-gold mb-1" data-ars="$1.35M" data-usd="USD $1.250">$1.35M</p>
-              <p class="text-xs text-ivory/50 mb-6">por mes / escala a medida</p>
-              <ul class="space-y-2.5 text-sm text-ivory/80">
+              <p class="text-xs text-midnight/50 mb-6">por mes / escala a medida</p>
+              <ul class="space-y-2.5 text-sm text-midnight/80">
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Arquitectura full-funnel omnicanal</span></li>
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>CRO avanzado &amp; testing A/B</span></li>
                 <li class="flex gap-2"><span class="text-emerald">✓</span><span>Acompañamiento directo de dirección</span></li>
@@ -735,8 +742,8 @@
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10 reveal-item">
           <p class="font-accent text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-3">Primera Cita Consultiva</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ivory mb-4">Charlemos sobre tu hotel</h2>
-          <p class="text-ivory/70 text-sm sm:text-base max-w-xl mx-auto">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-midnight mb-4">Charlemos sobre tu hotel</h2>
+          <p class="text-midnight/70 text-sm sm:text-base max-w-xl mx-auto">
             Revisamos tu web juntos, vemos qué está necesitando hoy tu propiedad y nos adaptamos a tu momento. Sin compromiso ni discursos fríos de agencia.
           </p>
         </div>
@@ -744,18 +751,18 @@
         <form id="lead-form" class="spotlight-card rounded-xl p-6 sm:p-8 space-y-5 reveal-item">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="hotel-name" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-ivory/70 mb-2">Nombre del Hotel</label>
-              <input id="hotel-name" type="text" required placeholder="Ej. Hotel Fuente Mayor" class="w-full rounded-lg border border-bordergrid bg-midnight px-4 py-3 text-sm text-ivory placeholder:text-ivory/30 focus:border-gold focus:outline-none" />
+              <label for="hotel-name" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">Nombre del Hotel</label>
+              <input id="hotel-name" type="text" required placeholder="Ej. Hotel Fuente Mayor" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
             </div>
             <div>
-              <label for="hotel-engine" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-ivory/70 mb-2">Motor de Reservas</label>
-              <input id="hotel-engine" type="text" placeholder="Ej. Pxsol, Cloudbeds, propio" class="w-full rounded-lg border border-bordergrid bg-midnight px-4 py-3 text-sm text-ivory placeholder:text-ivory/30 focus:border-gold focus:outline-none" />
+              <label for="hotel-engine" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">Motor de Reservas</label>
+              <input id="hotel-engine" type="text" placeholder="Ej. Pxsol, Cloudbeds, propio" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
             </div>
           </div>
 
           <div>
-            <label for="hotel-topic" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-ivory/70 mb-2">¿Qué te gustaría conversar?</label>
-            <select id="hotel-topic" class="w-full rounded-lg border border-bordergrid bg-midnight px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none">
+            <label for="hotel-topic" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">¿Qué te gustaría conversar?</label>
+            <select id="hotel-topic" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight focus:border-gold focus:outline-none">
               <option value="Revisar nuestro sitio y motor juntos">Revisar nuestro sitio y motor juntos</option>
               <option value="Bajar comisiones de Booking / OTAs">Bajar comisiones de Booking / OTAs</option>
               <option value="Ordenar Google Ads y medición">Ordenar Google Ads y medición</option>
@@ -764,27 +771,27 @@
           </div>
 
           <div>
-            <label for="hotel-contact" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-ivory/70 mb-2">WhatsApp o Email</label>
-            <input id="hotel-contact" type="text" required placeholder="Ej. +54 9 261... o gerencia@tuhotel.com" class="w-full rounded-lg border border-bordergrid bg-midnight px-4 py-3 text-sm text-ivory placeholder:text-ivory/30 focus:border-gold focus:outline-none" />
+            <label for="hotel-contact" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">WhatsApp o Email</label>
+            <input id="hotel-contact" type="text" required placeholder="Ej. +54 9 261... o gerencia@tuhotel.com" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
           </div>
 
-          <button type="submit" class="magnetic-btn w-full rounded-full bg-gold text-midnight font-accent font-bold text-xs uppercase tracking-[0.16em] py-4 hover:bg-gold/90 transition-colors">
+          <button type="submit" class="magnetic-btn w-full rounded-full bg-midnight text-ivory font-accent font-bold text-xs uppercase tracking-[0.16em] py-4 hover:bg-gold transition-colors">
             Agendar una primera charla
           </button>
 
           <div id="form-success" class="hidden rounded-lg border border-emerald/40 bg-emerald/10 p-4 text-sm text-emerald">
             <p class="font-semibold mb-1">✓ Solicitud lista para WhatsApp</p>
-            <p id="form-success-text" class="text-ivory/80 text-xs leading-relaxed"></p>
+            <p id="form-success-text" class="text-midnight/80 text-xs leading-relaxed"></p>
           </div>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-bordergrid bg-surface/50 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/60">
+  <footer class="border-t border-bordergrid bg-surface py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-midnight/60">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-        <span class="font-accent font-bold text-ivory">@reservas.directas</span>
+        <span class="font-accent font-bold text-midnight">@reservas.directas</span>
         <span>·</span>
         <span>Mendoza, Argentina</span>
       </div>
@@ -953,7 +960,7 @@
       const d = pillarsData[idx];
       pillarTabs.forEach((t, i) => {
         t.classList.toggle('border-gold', i === idx);
-        t.classList.toggle('bg-gold/5', i === idx);
+        t.classList.toggle('bg-gold/[0.06]', i === idx);
       });
       pCode.textContent = d.code;
       pTitle.textContent = d.title;
@@ -1003,9 +1010,9 @@
         const cur = btn.dataset.currency;
         currencyBtns.forEach(b => {
           const active = b.dataset.currency === cur;
-          b.classList.toggle('bg-gold', active);
-          b.classList.toggle('text-midnight', active);
-          b.classList.toggle('text-ivory/70', !active);
+          b.classList.toggle('bg-midnight', active);
+          b.classList.toggle('text-ivory', active);
+          b.classList.toggle('text-midnight/65', !active);
         });
         planPrices.forEach(p => {
           p.textContent = cur === 'ARS' ? p.dataset.ars : p.dataset.usd;

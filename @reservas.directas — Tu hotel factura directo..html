@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@reservas.directas — Tu hotel factura directo. Sin depender de comisiones.</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0F17',
+            surface: '#111827',
+            gridline: '#1E293B',
+            champagne: '#D4AF37',
+            emeraldGain: '#10B981',
+            coralLoss: '#EF4444',
+            ivory: '#FAF8F5',
+            muted: '#94A3B8'
+          },
+          fontFamily: {
+            editorial: ['"Playfair Display"', 'Georgia', 'serif'],
+            impact: ['"Carter One"', 'cursive'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            badge: ['"Montserrat"', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #0B0F17;
+      color: #FAF8F5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Grilla ortogonal estilo Stitch con máscara radial */
+    .stitch-grid {
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.55) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 35%, transparent 100%);
+    }
+
+    /* Animación stagger de entrada Hero */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-reveal {
+      opacity: 0;
+      animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.48s; }
+    .delay-5 { animation-delay: 0.62s; }
+
+    /* Reveal al hacer scroll */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Coreografía vinculada al desplazamiento (Scroll-Linked 60fps) */
+    #scrollProgressBar {
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.65);
+    }
+    .scroll-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.75), rgba(16, 185, 129, 0.65), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    .scrub-target {
+      will-change: transform, opacity, clip-path;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .section-rail-dot.is-active {
+      color: #D4AF37;
+    }
+    .section-rail-dot.is-active .rail-line {
+      width: 24px;
+      background-color: #D4AF37;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scrub-target,
+      #scrollProgressBar,
+      .scroll-divider {
+        transform: none !important;
+        clip-path: none !important;
+        opacity: 1 !important;
+      }
+    }
+
+    /* Animaciones interactivas del logo Dachshund (@reservas.directas) */
+    @keyframes dachshundFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes dachshundPulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.28)); }
+      50% { filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.58)); }
+    }
+    .dachshund-logo {
+      animation: dachshundFloat 3.6s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease;
+    }
+    .dachshund-logo .dachshund-tail {
+      transform-origin: 26px 38px;
+      animation: tailWag 2.4s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .dachshund-trigger:hover .dachshund-logo,
+    .dachshund-trigger.is-pulsing .dachshund-logo {
+      filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.75));
+      transform: translateY(-2px) scale(1.07);
+    }
+    .dachshund-trigger:hover .dachshund-tail,
+    .dachshund-trigger.is-pulsing .dachshund-tail {
+      animation-duration: 0.4s;
+    }
+    .dachshund-orbital {
+      animation: dachshundFloat 4.2s ease-in-out infinite, dachshundPulseGlow 4.5s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+    }
+    .dachshund-orbital:hover,
+    .dachshund-orbital.is-pulsing {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 24px rgba(16, 185, 129, 0.75));
+    }
+    .dachshund-orbital .dachshund-tail {
+      transform-origin: 26px 38px;
+      animation: tailWag 2.6s ease-in-out infinite;
+    }
+    .dachshund-orbital:hover .dachshund-tail {
+      animation-duration: 0.38s;
+    }
+
+    /* Pulso de punto en vivo */
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.65); opacity: 0.35; }
+    }
+    .live-dot {
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    /* Marquee continuo */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Brillo sutil dorado en botones */
+    .gold-glow-hover {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .gold-glow-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px -6px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Slider custom */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1E293B;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #D4AF37;
+      border: 2px solid #0B0F17;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #D4AF37;
+      border: 2px solid #0B0F17;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Estado activo de nodos orbitales */
+    .orbit-node {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .orbit-node.is-active {
+      border-color: #D4AF37;
+      background-color: rgba(212, 175, 55, 0.12);
+      box-shadow: 0 0 28px -6px rgba(212, 175, 55, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-midnight text-ivory antialiased selection:bg-champagne selection:text-midnight">
+
+  <!-- Barra de progreso quirúrgica 2px (Dorado Champán) -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none bg-gridline/30">
+    <div id="scrollProgressBar" class="h-full w-full bg-champagne"></div>
+  </div>
+
+  <!-- Indicador lateral discreto de sección activa (01 - 05) -->
+  <nav aria-label="Indicador de secciones" class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 items-end">
+    <a href="#inicio" data-rail="inicio" class="section-rail-dot is-active flex items-center gap-2 font-mono text-[10px] text-muted hover:text-champagne transition-colors">
+      <span>01</span>
+      <span class="rail-line block h-[1px] w-3 bg-gridline transition-all duration-300"></span>
+    </a>
+    <a href="#pilares" data-rail="pilares" class="section-rail-dot flex items-center gap-2 font-mono text-[10px] text-muted hover:text-champagne transition-colors">
+      <span>02</span>
+      <span class="rail-line block h-[1px] w-3 bg-gridline transition-all duration-300"></span>
+    </a>
+    <a href="#casos" data-rail="casos" class="section-rail-dot flex items-center gap-2 font-mono text-[10px] text-muted hover:text-champagne transition-colors">
+      <span>03</span>
+      <span class="rail-line block h-[1px] w-3 bg-gridline transition-all duration-300"></span>
+    </a>
+    <a href="#simulador" data-rail="simulador" class="section-rail-dot flex items-center gap-2 font-mono text-[10px] text-muted hover:text-champagne transition-colors">
+      <span>04</span>
+      <span class="rail-line block h-[1px] w-3 bg-gridline transition-all duration-300"></span>
+    </a>
+    <a href="#planes" data-rail="planes" class="section-rail-dot flex items-center gap-2 font-mono text-[10px] text-muted hover:text-champagne transition-colors">
+      <span>05</span>
+      <span class="rail-line block h-[1px] w-3 bg-gridline transition-all duration-300"></span>
+    </a>
+  </nav>
+
+  <!-- 1. HEADER FIJO GLASSMORPHISM -->
+  <header class="sticky top-0 z-50 border-b border-gridline bg-midnight/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo Dachshund Interactivo @reservas.directas -->
+      <a href="#inicio" class="dachshund-trigger relative flex items-center gap-2.5 group shrink-0" id="headerLogoTrigger">
+        <div class="relative flex items-center justify-center w-10 h-8 rounded-lg bg-midnight border border-gridline group-hover:border-champagne transition-colors">
+          <svg class="dachshund-logo w-8 h-5 text-ivory group-hover:text-champagne transition-colors" viewBox="0 0 120 60" fill="currentColor" aria-label="Logo @reservas.directas">
+            <!-- Cola animada -->
+            <path class="dachshund-tail" d="M 27 37 C 19 36, 10 34, 4 31 C 3 30.5, 4 29, 6 29.5 C 13 31.5, 20 33, 29 33 Z" />
+            <!-- Silueta Dachshund mirando a la derecha -->
+            <path d="M 26 33 L 78 33 C 83 33, 86 29, 89 23 C 91 18, 94 14, 99 14 C 103 14, 106 16, 109 17 L 116 18 C 117 18.2, 117 20, 116 21 C 114 23, 111 24.5, 107 24.5 L 103 24.5 C 102 27, 102 30, 100 32.5 C 101 35, 101 39, 98 42 C 96 44, 95 47, 95 50 L 98 51.5 C 99 52, 99 53.5, 97.5 53.5 L 89 53.5 C 88 53.5, 87.5 52, 88 50 L 89 45 C 80 46, 62 46, 44 43 C 38 42, 34 45, 33 49 L 36 51.5 C 37 52, 37 53.5, 35.5 53.5 L 26.5 53.5 C 25.5 53.5, 25 52, 25.5 50 L 27.5 45 C 24 44, 21 41, 22 37 C 22.5 34.5, 24 33, 26 33 Z" />
+            <!-- Oreja caída -->
+            <path d="M 94 21 C 92 24, 90 29, 92 33 C 94 36, 98 35.5, 99.5 32.5 C 101 29.5, 99.5 23, 96.5 21 Z" fill="currentColor" stroke="#0B0F17" stroke-width="1.2" />
+          </svg>
+        </div>
+        <span class="font-badge text-sm sm:text-base font-bold tracking-tight text-ivory group-hover:text-champagne transition-colors">
+          @reservas.directas
+        </span>
+        <!-- Tooltip discreto interactivo -->
+        <span id="headerLogoTooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-0 top-full mt-2 whitespace-nowrap rounded-full border border-emeraldGain/50 bg-midnight/95 px-3 py-1 font-mono text-[10px] text-emeraldGain shadow-lg">
+          @reservas.directas &mdash; Telemetría activa
+        </span>
+      </a>
+
+      <!-- Links de navegación escritorio -->
+      <nav class="hidden md:flex items-center gap-7 font-badge text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+        <a href="#sistema" class="hover:text-champagne transition-colors">El Sistema</a>
+        <a href="#pilares" class="hover:text-champagne transition-colors">Pilares</a>
+        <a href="#casos" class="hover:text-champagne transition-colors">Resultados</a>
+        <a href="#simulador" class="hover:text-champagne transition-colors">Simulador</a>
+        <a href="#planes" class="hover:text-champagne transition-colors">Planes</a>
+      </nav>
+
+      <!-- CTA Derecha -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#charla"
+          class="gold-glow-hover rounded-full px-4 sm:px-5 py-2 bg-champagne/10 border border-champagne text-champagne hover:bg-champagne hover:text-midnight font-badge text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] whitespace-nowrap"
+        >
+          Agendar una primera charla
+        </a>
+        <button
+          id="mobileMenuBtn"
+          aria-label="Abrir menú"
+          class="md:hidden p-2 rounded-lg border border-gridline text-ivory hover:border-champagne transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gridline bg-midnight/95 px-4 py-4 space-y-3 font-badge text-xs font-bold uppercase tracking-[0.14em]">
+      <a href="#sistema" class="block py-2 text-muted hover:text-champagne">El Sistema</a>
+      <a href="#pilares" class="block py-2 text-muted hover:text-champagne">Pilares</a>
+      <a href="#casos" class="block py-2 text-muted hover:text-champagne">Resultados</a>
+      <a href="#simulador" class="block py-2 text-muted hover:text-champagne">Simulador</a>
+      <a href="#planes" class="block py-2 text-muted hover:text-champagne">Planes</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- 2. HERO + DIAGRAMA ORBITAL STITCH LOOP -->
+    <section class="relative overflow-hidden border-b border-gridline">
+      <!-- Grilla de fondo ortogonal con máscara radial -->
+      <div class="pointer-events-none absolute inset-0 stitch-grid"></div>
+      <!-- Halo de luz dorado/esmeralda sutil -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-champagne/5 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28">
+        <div id="heroContentParallax" class="scrub-target max-w-4xl mx-auto text-center">
+          <!-- Badge en vivo -->
+          <div class="hero-reveal delay-1 inline-flex items-center gap-2.5 rounded-full border border-gridline bg-surface/90 px-4 py-1.5 mb-8">
+            <span class="relative flex h-2 w-2">
+              <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-emeraldGain"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emeraldGain"></span>
+            </span>
+            <span class="font-badge text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-ivory">
+              Sistema de Adquisición Directa &middot; Hoteles &amp; Pxsol
+            </span>
+          </div>
+
+          <!-- Titular Principal -->
+          <h1 class="hero-reveal delay-2 font-editorial text-4xl sm:text-6xl lg:text-[68px] font-semibold leading-[1.06] tracking-tight text-ivory mb-6">
+            Tu hotel factura directo.
+            <span class="block italic text-champagne mt-1">Sin depender de comisiones.</span>
+          </h1>
+
+          <!-- Subtítulo enfocado en telemetría, pauta quirúrgica y Pxsol -->
+          <p class="hero-reveal delay-3 text-base sm:text-lg lg:text-xl text-muted max-w-2xl mx-auto leading-relaxed mb-10">
+            Escalamos las reservas directas en la web de tu hotel mediante telemetría en vivo, pauta quirúrgica y optimización real del motor Pxsol. Sin fórmulas genéricas: nos adaptamos a lo que tu propiedad necesita hoy.
+          </p>
+
+          <!-- CTAs -->
+          <div class="hero-reveal delay-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#charla"
+              class="gold-glow-hover w-full sm:w-auto rounded-full px-7 py-4 bg-champagne text-midnight font-badge text-[11px] font-bold uppercase tracking-[0.16em]"
+            >
+              Agendar una primera charla
+            </a>
+            <a
+              href="#casos"
+              class="w-full sm:w-auto rounded-full px-7 py-4 border border-gridline bg-surface/60 hover:border-champagne text-ivory font-badge text-[11px] font-bold uppercase tracking-[0.16em] transition-colors"
+            >
+              Ver resultados reales
+            </a>
+          </div>
+        </div>
+
+        <!-- DIAGRAMA ORBITAL SVG CON PARTÍCULAS LUMINOSAS + LOGO DACHSHUND CENTRAL -->
+        <div id="sistema" class="hero-reveal delay-5 mt-16 sm:mt-20 max-w-5xl mx-auto">
+          <div id="orbitalStageCard" class="scrub-target relative rounded-2xl border border-gridline bg-surface/60 backdrop-blur-sm p-6 sm:p-10 overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gridline pb-4 mb-8">
+              <div class="flex items-center gap-2 font-mono text-[11px] text-muted">
+                <span class="w-2 h-2 rounded-full bg-emeraldGain"></span>
+                <span>TELEMETRÍA DE RESERVAS &middot; ESTADO: <strong class="text-emeraldGain">ACTIVO</strong></span>
+              </div>
+              <span class="font-mono text-[11px] text-champagne">Pxsol &bull; Google Ads &bull; GA4 &bull; Meta CAPI</span>
+            </div>
+
+            <!-- Contenedor orbital -->
+            <div class="relative py-2">
+              <!-- SVG Infinity Path con partículas animadas -->
+              <svg id="orbitalRingSvg" class="scrub-target hidden sm:block pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 800 220" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="loopStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1E293B" />
+                    <stop offset="28%" stop-color="#D4AF37" stop-opacity="0.7" />
+                    <stop offset="50%" stop-color="#10B981" stop-opacity="0.85" />
+                    <stop offset="72%" stop-color="#D4AF37" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#1E293B" />
+                  </linearGradient>
+                  <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Trazo infinito -->
+                <path
+                  id="infinityPath"
+                  d="M 140 110 C 140 25, 320 25, 400 110 C 480 195, 660 195, 660 110 C 660 25, 480 25, 400 110 C 320 195, 140 195, 140 110 Z"
+                  fill="none"
+                  stroke="url(#loopStroke)"
+                  stroke-width="2"
+                  stroke-dasharray="6 6"
+                />
+
+                <!-- Partícula dorada -->
+                <circle r="4.5" fill="#D4AF37" filter="url(#goldGlow)">
+                  <animateMotion dur="6.5s" repeatCount="indefinite">
+                    <mpath href="#infinityPath" />
+                  </animateMotion>
+                </circle>
+
+                <!-- Partícula esmeralda desfasada -->
+                <circle r="3.5" fill="#10B981" filter="url(#goldGlow)">
+                  <animateMotion dur="6.5s" begin="-3.25s" repeatCount="indefinite">
+                    <mpath href="#infinityPath" />
+                  </animateMotion>
+                </circle>
+              </svg>
+
+              <!-- Logo Dachshund Interactivo en el centro del diagrama orbital -->
+              <button
+                type="button"
+                id="orbitalLogoBtn"
+                aria-label="@reservas.directas — Telemetría activa"
+                class="hidden sm:flex group absolute z-20 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center w-20 h-14 rounded-2xl bg-midnight/95 border border-champagne/60 shadow-[0_0_28px_-6px_rgba(212,175,55,0.45)] hover:border-emeraldGain cursor-pointer transition-colors"
+              >
+                <svg class="dachshund-orbital w-14 h-9 text-ivory group-hover:text-champagne transition-colors" viewBox="0 0 120 60" fill="currentColor">
+                  <path class="dachshund-tail" d="M 27 37 C 19 36, 10 34, 4 31 C 3 30.5, 4 29, 6 29.5 C 13 31.5, 20 33, 29 33 Z" />
+                  <path d="M 26 33 L 78 33 C 83 33, 86 29, 89 23 C 91 18, 94 14, 99 14 C 103 14, 106 16, 109 17 L 116 18 C 117 18.2, 117 20, 116 21 C 114 23, 111 24.5, 107 24.5 L 103 24.5 C 102 27, 102 30, 100 32.5 C 101 35, 101 39, 98 42 C 96 44, 95 47, 95 50 L 98 51.5 C 99 52, 99 53.5, 97.5 53.5 L 89 53.5 C 88 53.5, 87.5 52, 88 50 L 89 45 C 80 46, 62 46, 44 43 C 38 42, 34 45, 33 49 L 36 51.5 C 37 52, 37 53.5, 35.5 53.5 L 26.5 53.5 C 25.5 53.5, 25 52, 25.5 50 L 27.5 45 C 24 44, 21 41, 22 37 C 22.5 34.5, 24 33, 26 33 Z" />
+                  <path d="M 94 21 C 92 24, 90 29, 92 33 C 94 36, 98 35.5, 99.5 32.5 C 101 29.5, 99.5 23, 96.5 21 Z" fill="currentColor" stroke="#0B0F17" stroke-width="1.2" />
+                </svg>
+                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-1/2 -translate-x-1/2 -bottom-8 whitespace-nowrap rounded-full border border-emeraldGain/50 bg-midnight/95 px-2.5 py-0.5 font-mono text-[9px] text-emeraldGain">
+                  @reservas.directas &mdash; Telemetría activa
+                </span>
+              </button>
+
+              <!-- Grid 2x2 de Nodos Interactivos -->
+              <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-16">
+                <button type="button" data-orbit="0" class="orbit-node is-active text-left rounded-xl border border-gridline bg-midnight/90 p-5 cursor-pointer">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] text-champagne font-semibold">01 / MEDIR</span>
+                    <span class="text-[10px] font-badge uppercase tracking-wider text-emeraldGain">GA4 + GTM</span>
+                  </div>
+                  <h3 class="font-editorial text-lg font-semibold text-ivory">Telemetría del Motor</h3>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">Cada reserva confirmada, monto real y código de fecha fluye limpio hacia GA4 y Ads.</p>
+                </button>
+
+                <button type="button" data-orbit="1" class="orbit-node text-left rounded-xl border border-gridline bg-midnight/90 p-5 cursor-pointer">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] text-champagne font-semibold">02 / ATRAER</span>
+                    <span class="text-[10px] font-badge uppercase tracking-wider text-emeraldGain">Ads Quirúrgico</span>
+                  </div>
+                  <h3 class="font-editorial text-lg font-semibold text-ivory">Intención de Reserva</h3>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">Capturamos búsquedas de alta intención antes de que el huésped pague comisiones en OTAs.</p>
+                </button>
+
+                <button type="button" data-orbit="2" class="orbit-node text-left rounded-xl border border-gridline bg-midnight/90 p-5 cursor-pointer">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] text-champagne font-semibold">03 / OPTIMIZAR</span>
+                    <span class="text-[10px] font-badge uppercase tracking-wider text-emeraldGain">Pxsol UX</span>
+                  </div>
+                  <h3 class="font-editorial text-lg font-semibold text-ivory">Cierre sin Fricción</h3>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">Reducimos abandono en el motor Pxsol con disparadores de confianza y tarifas claras.</p>
+                </button>
+
+                <button type="button" data-orbit="3" class="orbit-node text-left rounded-xl border border-gridline bg-midnight/90 p-5 cursor-pointer">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] text-champagne font-semibold">04 / ESCALAR</span>
+                    <span class="text-[10px] font-badge uppercase tracking-wider text-emeraldGain">ROAS Real</span>
+                  </div>
+                  <h3 class="font-editorial text-lg font-semibold text-ivory">Re-inversión Inteligente</h3>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">El algoritmo aprende quién compra directo y escala el presupuesto donde deja más margen.</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Consola de Telemetría en Vivo -->
+            <div class="mt-8 rounded-xl border border-gridline bg-midnight p-4 font-mono text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 text-emeraldGain overflow-hidden">
+                <span class="shrink-0 text-champagne">&gt;_</span>
+                <span id="telemetryText" class="truncate">purchase_event: hotel_fuente_mayor | value: $271.061 ARS | source: google_ads_direct</span>
+              </div>
+              <span class="shrink-0 text-[10px] text-muted">sync_interval: 3.2s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MARQUEE CONTINUO -->
+    <div class="border-b border-gridline bg-surface/40 py-4 overflow-hidden select-none">
+      <div class="marquee-track font-badge text-[11px] font-bold uppercase tracking-[0.2em] text-muted">
+        <div class="flex items-center gap-10 pr-10">
+          <span><strong class="text-champagne">16.14x</strong> ROAS Directo &middot; Hotel Fuente Mayor</span>
+          <span class="text-gridline">&diams;</span>
+          <span><strong class="text-emeraldGain">$8.945.034 ARS</strong> Facturación Directa</span>
+          <span class="text-gridline">&diams;</span>
+          <span><strong class="text-champagne">10.53x</strong> ROAS &middot; Tótem Hotel &amp; Spa</span>
+          <span class="text-gridline">&diams;</span>
+          <span><strong class="text-emeraldGain">+$21.138.948 ARS</strong> Ventas Asistidas</span>
+          <span class="text-gridline">&diams;</span>
+          <span>Integración Nativa <strong class="text-ivory">Pxsol</strong></span>
+          <span class="text-gridline">&diams;</span>
+        </div>
+        <div class="flex items-center gap-10 pr-10">
+          <span><strong class="text-champagne">16.14x</strong> ROAS Directo &middot; Hotel Fuente Mayor</span>
+          <span class="text-gridline">&diams;</span>
+          <span><strong class="text-emeraldGain">$8.945.034 ARS</strong> Facturación Directa</span>
+          <span class="text-gridline">&diams;</span>
+          <span><strong class="text-champagne">10.53x</strong> ROAS &middot; Tótem Hotel &amp; Spa</span>
+          <span class="text-gridline">&diams;</span>
+          <span><strong class="text-emeraldGain">+$21.138.948 ARS</strong> Ventas Asistidas</span>
+          <span class="text-gridline">&diams;</span>
+          <span>Integración Nativa <strong class="text-ivory">Pxsol</strong></span>
+          <span class="text-gridline">&diams;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. LOS 4 PILARES CON AUTO-LOOP -->
+    <section id="pilares" class="relative border-b border-gridline">
+      <div class="scroll-divider absolute top-0 left-0 right-0"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div class="reveal-on-scroll max-w-2xl mb-14">
+          <span class="font-badge text-[10px] font-bold uppercase tracking-[0.22em] text-champagne block mb-3">
+            Metodología de Escala
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
+            Cuatro pilares que convierten tráfico en <span class="italic text-champagne">huéspedes directos</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Selector lateral de pilares -->
+          <div class="scrub-target lg:col-span-5 space-y-3" id="pillarsList" data-scrub="clip-left">
+            <button type="button" data-pillar="0" class="pillar-btn w-full text-left rounded-xl border border-champagne bg-champagne/10 p-5 transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono text-[10px] font-semibold text-champagne">PILAR 01</span>
+                <span class="text-[10px] font-badge uppercase tracking-wider text-emeraldGain">Base Técnica</span>
+              </div>
+              <h3 class="font-editorial text-xl font-semibold text-ivory">Telemetría Server-Side &amp; Pxsol</h3>
+            </button>
+
+            <button type="button" data-pillar="1" class="pillar-btn w-full text-left rounded-xl border border-gridline bg-surface/60 hover:border-champagne/50 p-5 transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono text-[10px] font-semibold text-muted">PILAR 02</span>
+                <span class="text-[10px] font-badge uppercase tracking-wider text-muted">Adquisición</span>
+              </div>
+              <h3 class="font-editorial text-xl font-semibold text-ivory">Pauta Quirúrgica de Alta Intención</h3>
+            </button>
+
+            <button type="button" data-pillar="2" class="pillar-btn w-full text-left rounded-xl border border-gridline bg-surface/60 hover:border-champagne/50 p-5 transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono text-[10px] font-semibold text-muted">PILAR 03</span>
+                <span class="text-[10px] font-badge uppercase tracking-wider text-muted">Conversión</span>
+              </div>
+              <h3 class="font-editorial text-xl font-semibold text-ivory">CRO del Motor de Reservas</h3>
+            </button>
+
+            <button type="button" data-pillar="3" class="pillar-btn w-full text-left rounded-xl border border-gridline bg-surface/60 hover:border-champagne/50 p-5 transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono text-[10px] font-semibold text-muted">PILAR 04</span>
+                <span class="text-[10px] font-badge uppercase tracking-wider text-muted">Rentabilidad</span>
+              </div>
+              <h3 class="font-editorial text-xl font-semibold text-ivory">Escala &amp; Control de Comisiones</h3>
+            </button>
+          </div>
+
+          <!-- Panel de detalle dinámico -->
+          <div class="scrub-target lg:col-span-7 rounded-2xl border border-gridline bg-surface/70 p-6 sm:p-10 flex flex-col justify-between" data-scrub="clip-right">
+            <div>
+              <div class="flex items-center justify-between border-b border-gridline pb-4 mb-6">
+                <span id="pillarTag" class="font-badge text-[10px] font-bold uppercase tracking-[0.2em] text-champagne">
+                  01 / BASE TÉCNICA
+                </span>
+                <span class="font-mono text-[10px] text-emeraldGain">auto_loop: ON</span>
+              </div>
+              <h3 id="pillarTitle" class="font-editorial text-2xl sm:text-4xl font-semibold text-ivory mb-4">
+                Telemetría Server-Side &amp; Pxsol
+              </h3>
+              <p id="pillarDesc" class="text-sm sm:text-base text-muted leading-relaxed mb-8">
+                Auditamos e implementamos medición exacta de reservas en Pxsol para que Google Ads y Meta reciban el valor real en ARS/USD de cada check-in confirmado, evitando pujar a ciegas por clics vacíos.
+              </p>
+              <ul id="pillarBullets" class="space-y-3 text-sm text-ivory/90">
+                <li class="flex items-start gap-3">
+                  <span class="text-emeraldGain mt-0.5">&#10003;</span>
+                  <span>Tracking de eventos de búsqueda, selección de tarifa y compra final.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-emeraldGain mt-0.5">&#10003;</span>
+                  <span>Eliminación de duplicados y pérdidas de atribución entre subdominios.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-emeraldGain mt-0.5">&#10003;</span>
+                  <span>Tablero ejecutivo claro para dirección comercial.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-gridline flex flex-wrap items-center justify-between gap-4">
+              <span id="pillarMetric" class="font-mono text-xs text-champagne">Impacto típico: +40% precisión de atribución</span>
+              <a href="#charla" class="font-badge text-[11px] font-bold uppercase tracking-[0.14em] text-ivory hover:text-champagne transition-colors">
+                Charlar sobre esto &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESULTADOS REALES (CONTADORES ANIMADOS) -->
+    <section id="casos" class="relative border-b border-gridline bg-surface/20">
+      <div class="scroll-divider absolute top-0 left-0 right-0"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div class="reveal-on-scroll max-w-2xl mb-14">
+          <span class="font-badge text-[10px] font-bold uppercase tracking-[0.22em] text-emeraldGain block mb-3">
+            Evidencia Verificable
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
+            Números reales en <span class="italic text-champagne">hoteles reales</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Caso 1: Hotel Fuente Mayor -->
+          <article class="scrub-target rounded-2xl border border-gridline bg-midnight p-6 sm:p-8 flex flex-col justify-between hover:border-champagne/60" data-scrub="parallax-up">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gridline pb-4 mb-6">
+                <div>
+                  <span class="font-badge text-[10px] font-bold uppercase tracking-[0.18em] text-champagne">Caso de Estudio 01</span>
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ivory mt-1">Hotel Fuente Mayor</h3>
+                </div>
+                <span class="rounded-full border border-emeraldGain/40 bg-emeraldGain/10 px-3 py-1 font-mono text-[11px] text-emeraldGain">
+                  Motor Pxsol
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="rounded-xl border border-gridline bg-surface/60 p-4">
+                  <span class="block font-badge text-[10px] uppercase tracking-wider text-muted mb-1">Facturación Directa</span>
+                  <span class="font-impact text-xl sm:text-2xl text-emeraldGain">$8.945.034</span>
+                  <span class="block font-mono text-[10px] text-muted mt-0.5">ARS</span>
+                </div>
+                <div class="rounded-xl border border-gridline bg-surface/60 p-4">
+                  <span class="block font-badge text-[10px] uppercase tracking-wider text-muted mb-1">ROAS Directo</span>
+                  <span class="font-impact text-2xl sm:text-3xl text-champagne">16.14x</span>
+                  <span class="block font-mono text-[10px] text-muted mt-0.5">Total: 8.61x</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-center border-t border-gridline pt-5">
+                <div>
+                  <span class="block font-mono text-lg font-bold text-ivory">33</span>
+                  <span class="font-badge text-[9px] uppercase tracking-wider text-muted">Reservas</span>
+                </div>
+                <div>
+                  <span class="block font-mono text-lg font-bold text-ivory">$271.061</span>
+                  <span class="font-badge text-[9px] uppercase tracking-wider text-muted">Ticket Prom.</span>
+                </div>
+                <div>
+                  <span class="block font-mono text-lg font-bold text-ivory">$554.114</span>
+                  <span class="font-badge text-[9px] uppercase tracking-wider text-muted">Inversión</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Caso 2: Tótem Hotel & Spa -->
+          <article class="scrub-target rounded-2xl border border-gridline bg-midnight p-6 sm:p-8 flex flex-col justify-between hover:border-champagne/60" data-scrub="parallax-down">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gridline pb-4 mb-6">
+                <div>
+                  <span class="font-badge text-[10px] font-bold uppercase tracking-[0.18em] text-champagne">Caso de Estudio 02</span>
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-ivory mt-1">Tótem Hotel &amp; Spa</h3>
+                </div>
+                <span class="rounded-full border border-emeraldGain/40 bg-emeraldGain/10 px-3 py-1 font-mono text-[11px] text-emeraldGain">
+                  Motor Pxsol
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="rounded-xl border border-gridline bg-surface/60 p-4">
+                  <span class="block font-badge text-[10px] uppercase tracking-wider text-muted mb-1">Ventas Directas</span>
+                  <span class="font-impact text-xl sm:text-2xl text-emeraldGain">$1.932.173</span>
+                  <span class="block font-mono text-[10px] text-muted mt-0.5">ARS</span>
+                </div>
+                <div class="rounded-xl border border-gridline bg-surface/60 p-4">
+                  <span class="block font-badge text-[10px] uppercase tracking-wider text-muted mb-1">ROAS</span>
+                  <span class="font-impact text-2xl sm:text-3xl text-champagne">10.53x</span>
+                  <span class="block font-mono text-[10px] text-muted mt-0.5">14 reservas</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-center border-t border-gridline pt-5">
+                <div>
+                  <span class="block font-mono text-lg font-bold text-ivory">+4.711</span>
+                  <span class="font-badge text-[9px] uppercase tracking-wider text-muted">Interacciones</span>
+                </div>
+                <div>
+                  <span class="block font-mono text-lg font-bold text-emeraldGain">+$21.138.948</span>
+                  <span class="font-badge text-[9px] uppercase tracking-wider text-muted">ARS Asistidas</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SIMULADOR FINANCIERO DE COMISIONES EN TIEMPO REAL -->
+    <section id="simulador" class="relative border-b border-gridline">
+      <div class="scroll-divider absolute top-0 left-0 right-0"></div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
+          <span class="font-badge text-[10px] font-bold uppercase tracking-[0.22em] text-coralLoss block mb-3">
+            Calculadora de Margen
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
+            ¿Cuánto te cuesta hoy depender de <span class="italic text-coralLoss">comisiones?</span>
+          </h2>
+        </div>
+
+        <div class="reveal-on-scroll rounded-2xl border border-gridline bg-surface/70 p-6 sm:p-10">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between text-xs mb-2">
+                  <span class="font-badge uppercase tracking-wider text-muted">Facturación mensual vía OTAs (ARS)</span>
+                  <span id="simRevenueVal" class="font-mono font-bold text-ivory">$15.000.000</span>
+                </div>
+                <input id="simRevenue" type="range" min="3000000" max="60000000" step="1000000" value="15000000" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-2">
+                  <span class="font-badge uppercase tracking-wider text-muted">Comisión promedio OTA</span>
+                  <span id="simCommissionVal" class="font-mono font-bold text-coralLoss">18%</span>
+                </div>
+                <input id="simCommission" type="range" min="12" max="25" step="1" value="18" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-2">
+                  <span class="font-badge uppercase tracking-wider text-muted">% que trasladás a venta directa</span>
+                  <span id="simShiftVal" class="font-mono font-bold text-emeraldGain">35%</span>
+                </div>
+                <input id="simShift" type="range" min="15" max="70" step="5" value="35" />
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-gridline bg-midnight p-6 space-y-5">
+              <div>
+                <span class="block font-badge text-[10px] uppercase tracking-wider text-muted mb-1">Fuga actual en comisiones / mes</span>
+                <span id="simLossMonth" class="font-impact text-3xl text-coralLoss">$2.700.000</span>
+              </div>
+              <div class="border-t border-gridline pt-4">
+                <span class="block font-badge text-[10px] uppercase tracking-wider text-muted mb-1">Ahorro estimado al año</span>
+                <span id="simSaveYear" class="font-impact text-3xl sm:text-4xl text-emeraldGain">$11.340.000</span>
+                <span class="block font-mono text-[10px] text-champagne mt-1">Recuperando solo el <span id="simShiftLabel">35%</span> a canal directo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PLANES CON TOGGLE ARS / USD -->
+    <section id="planes" class="relative border-b border-gridline bg-surface/20">
+      <div class="scroll-divider absolute top-0 left-0 right-0"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+          <div class="max-w-xl">
+            <span class="font-badge text-[10px] font-bold uppercase tracking-[0.22em] text-champagne block mb-3">
+              Inversión Transparente
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
+              Nos adaptamos a la etapa de <span class="italic text-champagne">tu hotel</span>
+            </h2>
+          </div>
+
+          <!-- Toggle ARS / USD -->
+          <div class="inline-flex items-center rounded-full border border-gridline bg-midnight p-1 self-start sm:self-auto">
+            <button type="button" id="btnARS" class="rounded-full px-5 py-2 font-badge text-[11px] font-bold uppercase tracking-[0.14em] bg-champagne text-midnight transition-all">
+              ARS
+            </button>
+            <button type="button" id="btnUSD" class="rounded-full px-5 py-2 font-badge text-[11px] font-bold uppercase tracking-[0.14em] text-muted hover:text-ivory transition-all">
+              USD
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Plan 1: Setup -->
+          <div class="reveal-on-scroll rounded-2xl border border-gridline bg-midnight p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-badge text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Inicial</span>
+              <h3 class="font-editorial text-2xl font-semibold text-ivory mt-1 mb-4">Setup</h3>
+              <div class="font-impact text-3xl text-ivory mb-1" data-ars="$250k" data-usd="$250 USD">$250k</div>
+              <span class="block font-mono text-[10px] text-muted mb-6">pago único / implementación</span>
+              <ul class="space-y-2.5 text-xs text-muted">
+                <li>&#10003; Auditoría técnica del motor Pxsol</li>
+                <li>&#10003; Medición GA4 + GTM base</li>
+                <li>&#10003; Configuración de eventos de reserva</li>
+              </ul>
+            </div>
+            <a href="#charla" class="mt-8 block text-center rounded-full py-3 border border-gridline hover:border-champagne text-ivory font-badge text-[10px] font-bold uppercase tracking-[0.16em] transition-colors">
+              Charlar sobre Setup
+            </a>
+          </div>
+
+          <!-- Plan 2: Single -->
+          <div class="reveal-on-scroll rounded-2xl border border-champagne bg-surface/80 p-6 flex flex-col justify-between shadow-[0_0_32px_-12px_rgba(212,175,55,0.35)]">
+            <div>
+              <span class="font-badge text-[10px] font-bold uppercase tracking-[0.16em] text-champagne">Más Elegido</span>
+              <h3 class="font-editorial text-2xl font-semibold text-ivory mt-1 mb-4">Single</h3>
+              <div class="font-impact text-3xl text-champagne mb-1" data-ars="$485k" data-usd="$450 USD">$485k</div>
+              <span class="block font-mono text-[10px] text-muted mb-6">por mes / 1 propiedad</span>
+              <ul class="space-y-2.5 text-xs text-ivory/90">
+                <li>&#10003; Gestión integral de Google Ads</li>
+                <li>&#10003; Telemetría server-side activa</li>
+                <li>&#10003; Optimización continua en Pxsol</li>
+              </ul>
+            </div>
+            <a href="#charla" class="gold-glow-hover mt-8 block text-center rounded-full py-3 bg-champagne text-midnight font-badge text-[10px] font-bold uppercase tracking-[0.16em]">
+              Agendar una primera charla
+            </a>
+          </div>
+
+          <!-- Plan 3: Grupo -->
+          <div class="reveal-on-scroll rounded-2xl border border-gridline bg-midnight p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-badge text-[10px] font-bold uppercase tracking-[0.16em] text-emeraldGain">Multi-Hotel</span>
+              <h3 class="font-editorial text-2xl font-semibold text-ivory mt-1 mb-4">Grupo</h3>
+              <div class="font-impact text-3xl text-ivory mb-1" data-ars="$870k" data-usd="$800 USD">$870k</div>
+              <span class="block font-mono text-[10px] text-muted mb-6">por mes / hasta 3 propiedades</span>
+              <ul class="space-y-2.5 text-xs text-muted">
+                <li>&#10003; Estrategia cruzada Google &amp; Meta</li>
+                <li>&#10003; Tablero unificado de ROAS</li>
+                <li>&#10003; Reuniones estratégicas quincenales</li>
+              </ul>
+            </div>
+            <a href="#charla" class="mt-8 block text-center rounded-full py-3 border border-gridline hover:border-champagne text-ivory font-badge text-[10px] font-bold uppercase tracking-[0.16em] transition-colors">
+              Charlar sobre Grupo
+            </a>
+          </div>
+
+          <!-- Plan 4: Full Escala -->
+          <div class="reveal-on-scroll rounded-2xl border border-gridline bg-midnight p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-badge text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Cadenas</span>
+              <h3 class="font-editorial text-2xl font-semibold text-ivory mt-1 mb-4">Full Escala</h3>
+              <div class="font-impact text-3xl text-ivory mb-1" data-ars="$1.35M" data-usd="$1.250 USD">$1.35M</div>
+              <span class="block font-mono text-[10px] text-muted mb-6">por mes / escala a medida</span>
+              <ul class="space-y-2.5 text-xs text-muted">
+                <li>&#10003; Arquitectura full-funnel omnicanal</li>
+                <li>&#10003; CRO avanzado &amp; testing A/B</li>
+                <li>&#10003; Acompañamiento directo de dirección</li>
+              </ul>
+            </div>
+            <a href="#charla" class="mt-8 block text-center rounded-full py-3 border border-gridline hover:border-champagne text-ivory font-badge text-[10px] font-bold uppercase tracking-[0.16em] transition-colors">
+              Charlar sobre Escala
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FORMULARIO DE PRIMERA CHARLA -->
+    <section id="charla" class="relative overflow-hidden border-b border-gridline">
+      <div class="pointer-events-none absolute inset-0 stitch-grid opacity-70"></div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+        <div class="reveal-on-scroll">
+          <span class="font-badge text-[10px] font-bold uppercase tracking-[0.22em] text-champagne block mb-4">
+            Primera Cita Consultiva
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-tight mb-5">
+            Charlemos sobre <span class="italic text-champagne">tu hotel</span>
+          </h2>
+          <p class="text-sm sm:text-base text-muted max-w-2xl mx-auto mb-10">
+            Revisamos tu web juntos, vemos qué está necesitando hoy tu propiedad y nos adaptamos a tu momento. Sin compromiso ni discursos fríos de agencia.
+          </p>
+
+          <form id="auditForm" class="max-w-2xl mx-auto rounded-2xl border border-gridline bg-surface/90 backdrop-blur p-6 sm:p-8 text-left space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-badge text-[10px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5">Nombre del Hotel</label>
+                <input id="fHotel" type="text" required placeholder="Ej. Hotel Fuente Mayor" class="w-full rounded-lg bg-midnight border border-gridline px-4 py-3 text-sm text-ivory placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+              </div>
+              <div>
+                <label class="block font-badge text-[10px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5">Motor de Reservas</label>
+                <input id="fEngine" type="text" required value="Pxsol" placeholder="Ej. Pxsol, Cloudbeds..." class="w-full rounded-lg bg-midnight border border-gridline px-4 py-3 text-sm text-ivory placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+              </div>
+            </div>
+            <div>
+              <label for="fTopic" class="block font-badge text-[10px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5">¿Qué te gustaría conversar?</label>
+              <select id="fTopic" class="w-full rounded-lg bg-midnight border border-gridline px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne">
+                <option value="Revisar nuestro sitio y motor juntos">Revisar nuestro sitio y motor juntos</option>
+                <option value="Bajar comisiones de Booking / OTAs">Bajar comisiones de Booking / OTAs</option>
+                <option value="Ordenar Google Ads y medición">Ordenar Google Ads y medición</option>
+                <option value="Charlar sobre nuestra situación actual">Charlar sobre nuestra situación actual</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-badge text-[10px] font-bold uppercase tracking-[0.14em] text-muted mb-1.5">WhatsApp o Email</label>
+              <input id="fContact" type="text" required placeholder="Ej. +54 9 261 ... o direccion@hotel.com" class="w-full rounded-lg bg-midnight border border-gridline px-4 py-3 text-sm text-ivory placeholder:text-muted/60 focus:outline-none focus:border-champagne" />
+            </div>
+            <button type="submit" class="gold-glow-hover w-full rounded-full py-4 bg-champagne text-midnight font-badge text-[11px] font-bold uppercase tracking-[0.18em]">
+              Agendar una primera charla
+            </button>
+          </form>
+
+          <!-- Confirmación instantánea en pantalla -->
+          <div id="auditSuccess" class="hidden max-w-2xl mx-auto mt-6 rounded-2xl border border-emeraldGain/60 bg-emeraldGain/10 p-6 text-left">
+            <div class="font-badge text-[10px] font-bold uppercase tracking-[0.18em] text-emeraldGain mb-2">
+              &#10003; Solicitud recibida
+            </div>
+            <p class="text-sm text-ivory mb-3">
+              ¡Listo! Recibimos tu mensaje. Te escribimos pronto para coordinar nuestra primera charla y revisar tu web juntos (<strong id="resHotel" class="text-champagne"></strong> &middot; <strong id="resEngine" class="text-ivory"></strong>).
+            </p>
+            <div class="font-mono text-xs text-muted bg-midnight/80 border border-gridline rounded-lg p-3">
+              tema: <span id="resTopic" class="text-emeraldGain"></span> &bull; contacto: <span id="resContact" class="text-ivory"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-10 bg-midnight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div class="flex items-center gap-2">
+        <span class="font-badge font-bold text-ivory">@reservas.directas</span>
+        <span>&middot;</span>
+        <span>Mendoza, Argentina</span>
+      </div>
+      <div class="font-mono text-[11px]">
+        Telemetría activa &bull; Escala de reservas directas
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS DE INTERACTIVIDAD Y ANIMACIONES -->
+  <script>
+    (function () {
+      // 1. Menú móvil
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // 2. Scroll reveal con IntersectionObserver
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+
+      // 3. Diagrama orbital interactivo + auto-loop
+      const orbitNodes = document.querySelectorAll('.orbit-node');
+      let currentOrbit = 0;
+      function renderOrbit(index) {
+        currentOrbit = index;
+        orbitNodes.forEach((node, i) => {
+          node.classList.toggle('is-active', i === index);
+        });
+      }
+      orbitNodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          renderOrbit(Number(node.dataset.orbit));
+        });
+      });
+      setInterval(() => {
+        renderOrbit((currentOrbit + 1) % orbitNodes.length);
+      }, 4200);
+
+      // 4. Consola de telemetría en vivo
+      const telemetryLines = [
+        'purchase_event: hotel_fuente_mayor | value: $271.061 ARS | source: google_ads_direct',
+        'roas_check: totem_hotel_spa | direct_roas: 10.53x | assisted: +$21.138.948 ARS',
+        'pxsol_sync: booking_engine_status=OK | drop_rate: -24% | attribution: server_side',
+        'signal_loop: direct_intent_captured | commission_saved: 18% | margin: PROTECTED'
+      ];
+      let tIdx = 0;
+      const telemetryText = document.getElementById('telemetryText');
+      if (telemetryText) {
+        setInterval(() => {
+          tIdx = (tIdx + 1) % telemetryLines.length;
+          telemetryText.textContent = telemetryLines[tIdx];
+        }, 3200);
+      }
+
+      // 5. Los 4 pilares con auto-loop
+      const pillarsData = [
+        {
+          tag: '01 / BASE TÉCNICA',
+          title: 'Telemetría Server-Side & Pxsol',
+          desc: 'Auditamos e implementamos medición exacta de reservas en Pxsol para que Google Ads y Meta reciban el valor real en ARS/USD de cada check-in confirmado, evitando pujar a ciegas por clics vacíos.',
+          bullets: [
+            'Tracking de eventos de búsqueda, selección de tarifa y compra final.',
+            'Eliminación de duplicados y pérdidas de atribución entre subdominios.',
+            'Tablero ejecutivo claro para dirección comercial.'
+          ],
+          metric: 'Impacto típico: +40% precisión de atribución'
+        },
+        {
+          tag: '02 / ADQUISICIÓN',
+          title: 'Pauta Quirúrgica de Alta Intención',
+          desc: 'Protegemos la marca de tu hotel y capturamos viajeros con decisión de compra activa antes de que terminen reservando por una OTA con comisiones altas.',
+          bullets: [
+            'Campañas segmentadas por intención, destino y temporada.',
+            'Control estricto de términos irrelevantes para cuidar tu presupuesto.',
+            'Optimización orientada a facturación real, no a clics.'
+          ],
+          metric: 'Benchmark real: hasta 16.14x ROAS directo'
+        },
+        {
+          tag: '03 / CONVERSIÓN',
+          title: 'CRO del Motor de Reservas',
+          desc: 'Revisamos cada paso dentro de tu sitio y tu motor Pxsol para reducir la fricción, transmitir confianza y hacer que reservar directo sea más simple y tentador que ir a Booking.',
+          bullets: [
+            'Jerarquía visual clara en móvil y escritorio.',
+            'Mensajes de beneficio directo y garantías de reserva.',
+            'Seguimiento continuo de tasas de abandono por etapa.'
+          ],
+          metric: 'Objetivo: mayor conversión con el mismo tráfico'
+        },
+        {
+          tag: '04 / RENTABILIDAD',
+          title: 'Escala & Control de Comisiones',
+          desc: 'Acompañamos la toma de decisiones comerciales mes a mes para que el canal directo gane peso real en la ocupación total del hotel y proteja tu margen neto.',
+          bullets: [
+            'Comparativa clara entre costo directo y comisión OTA.',
+            'Proyección de inversión según ocupación y estacionalidad.',
+            'Ajustes ágiles adaptados a la realidad de tu equipo.'
+          ],
+          metric: 'Meta: independencia progresiva de intermediarios'
+        }
+      ];
+
+      const pillarBtns = document.querySelectorAll('.pillar-btn');
+      const pillarTag = document.getElementById('pillarTag');
+      const pillarTitle = document.getElementById('pillarTitle');
+      const pillarDesc = document.getElementById('pillarDesc');
+      const pillarBullets = document.getElementById('pillarBullets');
+      const pillarMetric = document.getElementById('pillarMetric');
+      let currentPillar = 0;
+
+      function renderPillar(idx) {
+        currentPillar = idx;
+        const p = pillarsData[idx];
+        pillarTag.textContent = p.tag;
+        pillarTitle.textContent = p.title;
+        pillarDesc.textContent = p.desc;
+        pillarMetric.textContent = p.metric;
+        pillarBullets.innerHTML = p.bullets.map((b) =>
+          `<li class="flex items-start gap-3"><span class="text-emeraldGain mt-0.5">&#10003;</span><span>${b}</span></li>`
+        ).join('');
+
+        pillarBtns.forEach((btn, i) => {
+          if (i === idx) {
+            btn.classList.add('border-champagne', 'bg-champagne/10');
+            btn.classList.remove('border-gridline', 'bg-surface/60');
+          } else {
+            btn.classList.remove('border-champagne', 'bg-champagne/10');
+            btn.classList.add('border-gridline', 'bg-surface/60');
+          }
+        });
+      }
+
+      pillarBtns.forEach((btn) => {
+        btn.addEventListener('click', () => renderPillar(Number(btn.dataset.pillar)));
+      });
+      setInterval(() => {
+        renderPillar((currentPillar + 1) % pillarsData.length);
+      }, 6500);
+
+      // 6. Simulador financiero
+      const simRevenue = document.getElementById('simRevenue');
+      const simCommission = document.getElementById('simCommission');
+      const simShift = document.getElementById('simShift');
+      const formatARS = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+
+      function updateSimulator() {
+        const rev = Number(simRevenue.value);
+        const com = Number(simCommission.value) / 100;
+        const shift = Number(simShift.value) / 100;
+        const lossMonth = rev * com;
+        const saveYear = lossMonth * shift * 12;
+
+        document.getElementById('simRevenueVal').textContent = formatARS(rev);
+        document.getElementById('simCommissionVal').textContent = simCommission.value + '%';
+        document.getElementById('simShiftVal').textContent = simShift.value + '%';
+        document.getElementById('simShiftLabel').textContent = simShift.value + '%';
+        document.getElementById('simLossMonth').textContent = formatARS(lossMonth);
+        document.getElementById('simSaveYear').textContent = formatARS(saveYear);
+      }
+      [simRevenue, simCommission, simShift].forEach((el) => el.addEventListener('input', updateSimulator));
+      updateSimulator();
+
+      // 7. Toggle ARS / USD de planes
+      const btnARS = document.getElementById('btnARS');
+      const btnUSD = document.getElementById('btnUSD');
+      const priceEls = document.querySelectorAll('[data-ars]');
+
+      function setCurrency(curr) {
+        priceEls.forEach((el) => {
+          el.textContent = curr === 'ARS' ? el.dataset.ars : el.dataset.usd;
+        });
+        if (curr === 'ARS') {
+          btnARS.classList.add('bg-champagne', 'text-midnight');
+          btnARS.classList.remove('text-muted');
+          btnUSD.classList.remove('bg-champagne', 'text-midnight');
+          btnUSD.classList.add('text-muted');
+        } else {
+          btnUSD.classList.add('bg-champagne', 'text-midnight');
+          btnUSD.classList.remove('text-muted');
+          btnARS.classList.remove('bg-champagne', 'text-midnight');
+          btnARS.classList.add('text-muted');
+        }
+      }
+      btnARS.addEventListener('click', () => setCurrency('ARS'));
+      btnUSD.addEventListener('click', () => setCurrency('USD'));
+
+      // 8. Formulario de Primera Charla
+      const auditForm = document.getElementById('auditForm');
+      const auditSuccess = document.getElementById('auditSuccess');
+      auditForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('resHotel').textContent = document.getElementById('fHotel').value.trim();
+        document.getElementById('resEngine').textContent = document.getElementById('fEngine').value.trim();
+        document.getElementById('resTopic').textContent = document.getElementById('fTopic').value;
+        document.getElementById('resContact').textContent = document.getElementById('fContact').value.trim();
+        auditSuccess.classList.remove('hidden');
+        auditForm.reset();
+        document.getElementById('fEngine').value = 'Pxsol';
+      });
+
+      // 9. Interactividad del logo Dachshund (@reservas.directas)
+      const headerLogoTrigger = document.getElementById('headerLogoTrigger');
+      const headerLogoTooltip = document.getElementById('headerLogoTooltip');
+      const orbitalLogoBtn = document.getElementById('orbitalLogoBtn');
+
+      function pulseBrand(el) {
+        if (!el) return;
+        el.classList.remove('is-pulsing');
+        void el.offsetWidth;
+        el.classList.add('is-pulsing');
+        setTimeout(() => el.classList.remove('is-pulsing'), 950);
+      }
+
+      if (headerLogoTrigger) {
+        headerLogoTrigger.addEventListener('click', () => {
+          pulseBrand(headerLogoTrigger);
+          if (headerLogoTooltip) {
+            headerLogoTooltip.classList.remove('opacity-0');
+            headerLogoTooltip.classList.add('opacity-100');
+            setTimeout(() => {
+              headerLogoTooltip.classList.add('opacity-0');
+              headerLogoTooltip.classList.remove('opacity-100');
+            }, 1800);
+          }
+        });
+      }
+
+      if (orbitalLogoBtn) {
+        orbitalLogoBtn.addEventListener('click', () => {
+          pulseBrand(orbitalLogoBtn);
+          renderOrbit((currentOrbit + 1) % orbitNodes.length);
+        });
+      }
+
+      // 10. Motor de Scroll-Scrubbing (60fps con requestAnimationFrame + lerp)
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progressBar = document.getElementById('scrollProgressBar');
+      const heroContentParallax = document.getElementById('heroContentParallax');
+      const orbitalStageCard = document.getElementById('orbitalStageCard');
+      const orbitalRingSvg = document.getElementById('orbitalRingSvg');
+      const headerLogoSvg = headerLogoTrigger ? headerLogoTrigger.querySelector('.dachshund-logo') : null;
+      const scrollDividers = document.querySelectorAll('.scroll-divider');
+      const clipLeftEls = document.querySelectorAll('[data-scrub="clip-left"]');
+      const clipRightEls = document.querySelectorAll('[data-scrub="clip-right"]');
+      const parallaxUpEls = document.querySelectorAll('[data-scrub="parallax-up"]');
+      const parallaxDownEls = document.querySelectorAll('[data-scrub="parallax-down"]');
+      const railDots = document.querySelectorAll('.section-rail-dot');
+      const trackedSections = ['inicio', 'pilares', 'casos', 'simulador', 'planes']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const getProgress = (el) => {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        return clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+      };
+
+      let targetScroll = window.scrollY || 0;
+      let smoothScroll = targetScroll;
+
+      function updateScrollChoreography() {
+        targetScroll = window.scrollY || 0;
+        smoothScroll = lerp(smoothScroll, targetScroll, 0.12);
+
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pageRatio = clamp(smoothScroll / maxScroll, 0, 1);
+
+        // Barra de progreso superior 2px
+        if (progressBar) {
+          progressBar.style.transform = `scaleX(${pageRatio.toFixed(4)})`;
+        }
+
+        // Indicador lateral de sección activa (01 - 05)
+        let activeId = 'inicio';
+        const probeY = window.innerHeight * 0.38;
+        trackedSections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom >= probeY * 0.4) {
+            activeId = sec.id;
+          }
+        });
+        railDots.forEach((dot) => {
+          dot.classList.toggle('is-active', dot.dataset.rail === activeId);
+        });
+
+        if (!prefersReducedMotion) {
+          // Parallax del Hero y rotación/escala sutil del anillo orbital SVG
+          const heroFactor = clamp(smoothScroll / 720, 0, 1);
+          if (heroContentParallax) {
+            heroContentParallax.style.transform = `translate3d(0, ${(heroFactor * 38).toFixed(2)}px, 0) scale(${(1 - heroFactor * 0.04).toFixed(4)})`;
+            heroContentParallax.style.opacity = (1 - heroFactor * 0.28).toFixed(3);
+          }
+          if (orbitalStageCard) {
+            orbitalStageCard.style.transform = `translate3d(0, ${(heroFactor * -20).toFixed(2)}px, 0) scale(${(1 - heroFactor * 0.02).toFixed(4)})`;
+          }
+          if (orbitalRingSvg) {
+            orbitalRingSvg.style.transform = `rotate(${(heroFactor * 8).toFixed(2)}deg) scale(${(1 + heroFactor * 0.05).toFixed(4)})`;
+          }
+          // Inclinación sutil del logo dachshund al scroll
+          if (headerLogoSvg) {
+            const tilt = clamp((targetScroll - smoothScroll) * 0.08, -7, 7);
+            headerLogoSvg.style.transform = `translateY(${(-heroFactor * 1.5).toFixed(2)}px) rotate(${tilt.toFixed(2)}deg)`;
+          }
+
+          // Líneas divisorias horizontales (scaleX)
+          scrollDividers.forEach((div) => {
+            const p = clamp(getProgress(div) * 1.75, 0, 1);
+            div.style.transform = `scaleX(${p.toFixed(4)})`;
+          });
+
+          // Revelación con clip-path + translate3d en los 4 Pilares
+          clipLeftEls.forEach((el) => {
+            const p = clamp((getProgress(el) - 0.05) / 0.45, 0, 1);
+            const inset = (1 - p) * 10;
+            el.style.clipPath = `inset(0 ${inset.toFixed(2)}% 0 0 round 16px)`;
+            el.style.transform = `translate3d(${((1 - p) * -18).toFixed(2)}px, ${((1 - p) * 16).toFixed(2)}px, 0)`;
+            el.style.opacity = (0.25 + p * 0.75).toFixed(3);
+          });
+          clipRightEls.forEach((el) => {
+            const p = clamp((getProgress(el) - 0.05) / 0.45, 0, 1);
+            const inset = (1 - p) * 10;
+            el.style.clipPath = `inset(0 0 0 ${inset.toFixed(2)}% round 16px)`;
+            el.style.transform = `translate3d(${((1 - p) * 18).toFixed(2)}px, ${((1 - p) * 20).toFixed(2)}px, 0)`;
+            el.style.opacity = (0.25 + p * 0.75).toFixed(3);
+          });
+
+          // Profundidad/parallax entre columnas de Casos de Éxito
+          parallaxUpEls.forEach((el) => {
+            const p = getProgress(el) - 0.5;
+            el.style.transform = `translate3d(0, ${(p * -22).toFixed(2)}px, 0)`;
+          });
+          parallaxDownEls.forEach((el) => {
+            const p = getProgress(el) - 0.5;
+            el.style.transform = `translate3d(0, ${(p * 22).toFixed(2)}px, 0)`;
+          });
+        }
+
+        requestAnimationFrame(updateScrollChoreography);
+      }
+
+      requestAnimationFrame(updateScrollChoreography);
+    })();
+  </script>
+</body>
+</html>

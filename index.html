@@ -739,7 +739,7 @@
 
     <!-- CONTACTO: PRIMERA CITA CONSULTIVA -->
     <section id="contacto" class="py-16 sm:py-24">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10 reveal-item">
           <p class="font-accent text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-3">Primera Cita Consultiva</p>
           <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-midnight mb-4">Charlemos sobre tu hotel</h2>
@@ -748,42 +748,79 @@
           </p>
         </div>
 
-        <form id="lead-form" class="spotlight-card rounded-xl p-6 sm:p-8 space-y-5 reveal-item">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-item">
+          <!-- Tarjeta de Presentación Humana (Rodrigo) -->
+          <div class="lg:col-span-5 spotlight-card rounded-xl p-6 sm:p-7 flex flex-col justify-between bg-surface">
             <div>
-              <label for="hotel-name" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">Nombre del Hotel</label>
-              <input id="hotel-name" type="text" required placeholder="Ej. Hotel Fuente Mayor" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
+              <div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-bordergrid mb-5 group">
+                <img src="https://raw.githubusercontent.com/RodrigoNatanael/reservas.directas/main/rodrigo-editorial.jpg" alt="Rodrigo Natanael Gómez — Fundador de @reservas.directas" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600'" />
+                <div class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gold/40 bg-midnight/90 backdrop-blur-sm text-gold text-[9px] font-accent font-bold tracking-wider uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
+                  Disponible para charlar
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <h3 class="font-display font-bold text-xl text-midnight leading-tight">Rodrigo Natanael Gómez</h3>
+                <p class="font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-gold mt-1">Fundador · Telemetría &amp; Paid Media Hotelero</p>
+              </div>
+
+              <p class="text-midnight/70 text-xs sm:text-sm leading-relaxed mb-4">
+                "No te voy a vender un paquete genérico ni auditorías automáticas. Nos sentamos 15 minutos, revisamos tu motor Pxsol, vemos dónde se están yendo las comisiones de tu hotel y charlamos sobre qué solución se adapta a tu etapa actual."
+              </p>
             </div>
-            <div>
-              <label for="hotel-engine" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">Motor de Reservas</label>
-              <input id="hotel-engine" type="text" placeholder="Ej. Pxsol, Cloudbeds, propio" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
+
+            <div class="pt-4 border-t border-bordergrid flex items-center justify-between gap-3 text-[10px] sm:text-xs font-accent font-semibold text-midnight/50">
+              <div class="flex items-center gap-2">
+                <span class="text-gold">★</span>
+                <span>Mendoza, Argentina</span>
+              </div>
+              <span class="text-emerald">Respuesta en el día</span>
             </div>
           </div>
 
-          <div>
-            <label for="hotel-topic" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">¿Qué te gustaría conversar?</label>
-            <select id="hotel-topic" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight focus:border-gold focus:outline-none">
-              <option value="Revisar nuestro sitio y motor juntos">Revisar nuestro sitio y motor juntos</option>
-              <option value="Bajar comisiones de Booking / OTAs">Bajar comisiones de Booking / OTAs</option>
-              <option value="Ordenar Google Ads y medición">Ordenar Google Ads y medición</option>
-              <option value="Charlar sobre nuestra situación actual">Charlar sobre nuestra situación actual</option>
-            </select>
-          </div>
+          <!-- Formulario Directo -->
+          <form id="lead-form" class="lg:col-span-7 spotlight-card rounded-xl p-6 sm:p-8 space-y-5 flex flex-col justify-between bg-surface">
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="hotel-name" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">Nombre del Hotel</label>
+                  <input id="hotel-name" type="text" required placeholder="Ej. Hotel Fuente Mayor" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
+                </div>
+                <div>
+                  <label for="hotel-engine" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">Motor de Reservas</label>
+                  <input id="hotel-engine" type="text" placeholder="Ej. Pxsol, Cloudbeds, propio" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
+                </div>
+              </div>
 
-          <div>
-            <label for="hotel-contact" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">WhatsApp o Email</label>
-            <input id="hotel-contact" type="text" required placeholder="Ej. +54 9 261... o gerencia@tuhotel.com" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
-          </div>
+              <div>
+                <label for="hotel-topic" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">¿Qué te gustaría conversar?</label>
+                <select id="hotel-topic" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight focus:border-gold focus:outline-none">
+                  <option value="Revisar nuestro sitio y motor juntos">Revisar nuestro sitio y motor juntos</option>
+                  <option value="Bajar comisiones de Booking / OTAs">Bajar comisiones de Booking / OTAs</option>
+                  <option value="Ordenar Google Ads y medición">Ordenar Google Ads y medición</option>
+                  <option value="Charlar sobre nuestra situación actual">Charlar sobre nuestra situación actual</option>
+                </select>
+              </div>
 
-          <button type="submit" class="magnetic-btn w-full rounded-full bg-midnight text-ivory font-accent font-bold text-xs uppercase tracking-[0.16em] py-4 hover:bg-gold transition-colors">
-            Agendar una primera charla
-          </button>
+              <div>
+                <label for="hotel-contact" class="block font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-midnight/70 mb-2">WhatsApp o Email</label>
+                <input id="hotel-contact" type="text" required placeholder="Ej. +54 9 261... o gerencia@tuhotel.com" class="w-full rounded-lg border border-bordergrid bg-ivory px-4 py-3 text-sm text-midnight placeholder:text-midnight/35 focus:border-gold focus:outline-none" />
+              </div>
+            </div>
 
-          <div id="form-success" class="hidden rounded-lg border border-emerald/40 bg-emerald/10 p-4 text-sm text-emerald">
-            <p class="font-semibold mb-1">✓ Solicitud lista para WhatsApp</p>
-            <p id="form-success-text" class="text-midnight/80 text-xs leading-relaxed"></p>
-          </div>
-        </form>
+            <div class="space-y-3 pt-4">
+              <button type="submit" class="magnetic-btn w-full rounded-full bg-midnight text-ivory font-accent font-bold text-xs uppercase tracking-[0.16em] py-4 hover:bg-gold transition-colors">
+                Agendar una primera charla
+              </button>
+
+              <div id="form-success" class="hidden rounded-lg border border-emerald/40 bg-emerald/10 p-4 text-sm text-emerald">
+                <p class="font-semibold mb-1">✓ Solicitud lista para WhatsApp</p>
+                <p id="form-success-text" class="text-midnight/80 text-xs leading-relaxed"></p>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>

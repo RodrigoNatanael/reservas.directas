@@ -443,6 +443,79 @@
       </div>
     </section>
 
+    <!-- SECCIÓN PROMO: VIDEO VERTICAL -->
+    <section class="py-14 sm:py-20 border-b border-bordergrid">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="spotlight-card rounded-xl p-6 sm:p-8 lg:p-10 bg-surface">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-4 text-center md:text-left">
+              <p class="font-accent text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+                En 30 segundos
+              </p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-midnight leading-tight">
+                Por qué tu hotel sigue perdiendo margen frente a las <span class="italic text-gold">OTAs</span>
+              </h2>
+              <p class="text-midnight/70 text-sm sm:text-base leading-relaxed">
+                Sin vueltas técnicas: te mostramos cómo conectamos telemetría real en tu motor Pxsol y campañas de alta intención para que el huésped reserve directo en tu web.
+              </p>
+              <div class="pt-2 flex flex-col sm:flex-row items-center md:items-start gap-3">
+                <a href="#contacto" class="magnetic-btn inline-flex items-center justify-center rounded-full bg-midnight text-ivory font-accent font-bold text-xs uppercase tracking-[0.14em] px-6 py-3 hover:bg-gold transition-colors">
+                  Charlar sobre mi hotel
+                </a>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-[260px] aspect-[9/16] rounded-xl overflow-hidden border border-bordergrid bg-midnight shadow-lg">
+                <video
+                  id="rd-promo-video"
+                  src="influencer.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  class="w-full h-full object-cover"
+                ></video>
+
+                <button
+                  id="rd-video-audio-btn"
+                  type="button"
+                  aria-label="Activar sonido del video"
+                  class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-midnight/85 backdrop-blur-sm border border-gold/40 text-ivory px-3 py-1.5 font-accent text-[10px] font-bold uppercase tracking-wider hover:bg-gold hover:border-gold transition-colors"
+                >
+                  <span id="rd-video-audio-dot" class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                  <span id="rd-video-audio-text">Activar audio</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const video = document.getElementById('rd-promo-video');
+        const audioBtn = document.getElementById('rd-video-audio-btn');
+        const audioText = document.getElementById('rd-video-audio-text');
+        const audioDot = document.getElementById('rd-video-audio-dot');
+
+        if (!video || !audioBtn) return;
+
+        audioBtn.addEventListener('click', () => {
+          video.muted = !video.muted;
+          if (!video.muted) {
+            video.play().catch(() => {});
+            audioText.textContent = 'Silenciar';
+            audioDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald animate-pulse';
+          } else {
+            audioText.textContent = 'Activar audio';
+            audioDot.className = 'w-1.5 h-1.5 rounded-full bg-gold';
+          }
+        });
+      })();
+    </script>
+
     <!-- SECCIÓN 02: LOS 4 PILARES CON AUTO-LOOP -->
     <section id="pilares" class="py-16 sm:py-24 border-b border-bordergrid">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
